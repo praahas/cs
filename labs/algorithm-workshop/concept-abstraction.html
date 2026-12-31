@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abstraction · The Algorithm Workshop</title>
+<meta name="description" content="Learn abstraction — keeping only the details that matter — with a hands-on map-simplifying activity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-concept="abstraction">
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">⌬</span><span class="brand-name">The Algorithm Workshop</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="concepts.html" class="active">Concepts</a>
+      <a href="algorithms.html">Simulator</a>
+      <a href="puzzles.html">Puzzles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="concept-hero">
+    <p class="concept-kicker">Concept 3 of 4 · Computational Thinking</p>
+    <h1>Abstraction<br><em>keep what matters, hide the rest.</em></h1>
+    <p class="concept-lede">A subway map doesn't show every street, tree, or building &mdash; just the lines and stops you need to get around. That's abstraction: removing the unimportant detail so the important part becomes clear and usable.</p>
+  </section>
+
+  <section class="concept-body">
+    <div class="concept-section">
+      <h2><span class="dot">i</span> The idea in one line</h2>
+      <p>Abstraction means deciding what to ignore. By hiding details that don't help, you make a problem simpler to understand and solve &mdash; without losing what actually counts.</p>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">ii</span> You already do this</h2>
+      <div class="everyday-grid">
+        <div class="everyday"><div class="ico">🗺️</div><strong>Using a map app</strong><p>It shows your route as a clean line, not every pothole and parked car. Just enough to guide you.</p></div>
+        <div class="everyday"><div class="ico">🚗</div><strong>Driving a car</strong><p>You turn the wheel and press pedals. You don't think about pistons &mdash; the details are hidden.</p></div>
+        <div class="everyday"><div class="ico">📖</div><strong>A book summary</strong><p>The plot in three sentences keeps the story and drops the side-details. That's abstraction.</p></div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">▶</span> Hands-on activity</h2>
+      <p>This map is cluttered with detail. A bus rider only needs three things: <em>roads</em>, <em>bus stops</em>, and <em>their route</em>. Turn <strong>off</strong> the noisy layers and keep the essential ones, then check your answer.</p>
+
+      <div class="activity">
+        <span class="activity-tag">Activity · Simplify the Map</span>
+        <h3>Show only what a bus rider needs</h3>
+        <div class="abs-toggles" id="ab-toggles"></div>
+        <div class="activity-stage" style="padding:10px;">
+          <div class="abs-map" id="ab-map"></div>
+          <p class="hint" style="margin:10px 0 0;">Green = useful detail · Red = noise you can hide.</p>
+        </div>
+        <div class="activity-actions">
+          <button class="btn btn-mono" id="ab-check">Check my map</button>
+          <button class="btn btn-mono btn-mono-alt" id="ab-reset">Show everything again</button>
+          <span class="feedback" id="ab-fb"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">→</span> Where this leads</h2>
+      <p>Abstraction works hand-in-hand with the others: you <a href="concept-decomposition.html">decompose</a> a problem, spot the <a href="concept-pattern.html">patterns</a>, abstract away the noise, and finally write the <a href="concept-algorithm.html">algorithm</a> that solves it.</p>
+      <div class="concept-nav-cards">
+        <a class="cnav" href="concept-decomposition.html"><span class="cnav-n">CONCEPT 1</span><span class="cnav-t">Decomposition</span></a>
+        <a class="cnav" href="concept-pattern.html"><span class="cnav-n">CONCEPT 2</span><span class="cnav-t">Pattern Matching</span></a>
+        <a class="cnav current" href="concept-abstraction.html"><span class="cnav-n">CONCEPT 3</span><span class="cnav-t">Abstraction</span></a>
+        <a class="cnav" href="concept-algorithm.html"><span class="cnav-n">CONCEPT 4</span><span class="cnav-t">Algorithm</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p>The Algorithm Workshop &mdash; a free computational thinking resource for middle &amp; high school.</p>
+  <p class="foot-small">Concept 3 of 4. Next: <a href="concept-algorithm.html" style="color:var(--gold)">Algorithm →</a></p>
+</div></footer>
+
+<script src="concepts.js"></script>
+<a href="../../labs.html" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0b3d2e;color:#fff;padding:9px 14px;border-radius:7px;font:600 15px/1.2 sans-serif;text-decoration:none;border:2px solid #e0a526">Back to the course</a>
+</body>
+</html>

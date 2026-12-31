@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pattern Matching · The Algorithm Workshop</title>
+<meta name="description" content="Learn pattern matching — spotting what repeats — with a hands-on sequence-completion activity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-concept="pattern">
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">⌬</span><span class="brand-name">The Algorithm Workshop</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="concepts.html" class="active">Concepts</a>
+      <a href="algorithms.html">Simulator</a>
+      <a href="puzzles.html">Puzzles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="concept-hero">
+    <p class="concept-kicker">Concept 2 of 4 · Computational Thinking</p>
+    <h1>Pattern Matching<br><em>spot what repeats, and you can predict.</em></h1>
+    <p class="concept-lede">When you notice that things repeat or follow a rule, you stop solving every case from scratch. Recognise the pattern once and you can predict the next step, reuse an old solution, and shrink a long problem into a short rule.</p>
+  </section>
+
+  <section class="concept-body">
+    <div class="concept-section">
+      <h2><span class="dot">i</span> The idea in one line</h2>
+      <p>Pattern matching means finding similarities &mdash; within one problem, or between a new problem and ones you've already solved &mdash; so you don't have to start over each time.</p>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">ii</span> You already do this</h2>
+      <div class="everyday-grid">
+        <div class="everyday"><div class="ico">🎵</div><strong>Catching a chorus</strong><p>A song repeats its hook. After one listen you can sing along &mdash; you matched the pattern.</p></div>
+        <div class="everyday"><div class="ico">🌦️</div><strong>Reading the weather</strong><p>Dark clouds + wind usually means rain. You've seen the pattern before and you predict it.</p></div>
+        <div class="everyday"><div class="ico">🧮</div><strong>Times tables</strong><p>×10 always just adds a zero. One rule replaces memorising every answer.</p></div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">▶</span> Hands-on activity</h2>
+      <p>Each puzzle shows a sequence with one item missing. Find the rule, then click the tile that comes next. Get a streak going!</p>
+
+      <div class="activity">
+        <span class="activity-tag">Activity · Complete the Sequence</span>
+        <h3>What comes next?</h3>
+        <div class="activity-stage">
+          <div class="pat-strip" id="pm-strip"></div>
+          <p class="hint" style="text-align:center;">Click the tile that fills the gap:</p>
+          <div class="pat-choices" id="pm-choices"></div>
+          <p id="pm-rule" class="match-target" style="text-align:center;"></p>
+        </div>
+        <div class="activity-actions">
+          <span class="hint">Streak: <strong id="pm-score" style="color:var(--gold)">0</strong></span>
+          <button class="btn btn-mono btn-mono-alt" id="pm-skip">Skip / new pattern</button>
+          <span class="feedback" id="pm-fb"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">→</span> Where this leads</h2>
+      <p>Patterns let you generalise. Once you spot that the unimportant differences don't matter, you're doing <a href="concept-abstraction.html">abstraction</a>; once you write the repeating rule as steps, you've got an <a href="concept-algorithm.html">algorithm</a>.</p>
+      <div class="concept-nav-cards">
+        <a class="cnav" href="concept-decomposition.html"><span class="cnav-n">CONCEPT 1</span><span class="cnav-t">Decomposition</span></a>
+        <a class="cnav current" href="concept-pattern.html"><span class="cnav-n">CONCEPT 2</span><span class="cnav-t">Pattern Matching</span></a>
+        <a class="cnav" href="concept-abstraction.html"><span class="cnav-n">CONCEPT 3</span><span class="cnav-t">Abstraction</span></a>
+        <a class="cnav" href="concept-algorithm.html"><span class="cnav-n">CONCEPT 4</span><span class="cnav-t">Algorithm</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p>The Algorithm Workshop &mdash; a free computational thinking resource for middle &amp; high school.</p>
+  <p class="foot-small">Concept 2 of 4. Next: <a href="concept-abstraction.html" style="color:var(--gold)">Abstraction →</a></p>
+</div></footer>
+
+<script src="concepts.js"></script>
+<a href="../../labs.html" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0b3d2e;color:#fff;padding:9px 14px;border-radius:7px;font:600 15px/1.2 sans-serif;text-decoration:none;border:2px solid #e0a526">Back to the course</a>
+</body>
+</html>

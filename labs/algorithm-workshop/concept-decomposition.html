@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decomposition · The Algorithm Workshop</title>
+<meta name="description" content="Learn decomposition — breaking a big problem into smaller, manageable parts — with a hands-on task-breakdown activity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-concept="decomposition">
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">⌬</span><span class="brand-name">The Algorithm Workshop</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="concepts.html" class="active">Concepts</a>
+      <a href="algorithms.html">Simulator</a>
+      <a href="puzzles.html">Puzzles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="concept-hero">
+    <p class="concept-kicker">Concept 1 of 4 · Computational Thinking</p>
+    <h1>Decomposition<br><em>break the big thing into small things.</em></h1>
+    <p class="concept-lede">A huge problem feels impossible until you chop it into small, do-able pieces. "Plan a birthday party" is overwhelming. "Pick a date, make a guest list, order a cake" is just a to-do list. Decomposition is the move that turns mountains into steps.</p>
+  </section>
+
+  <section class="concept-body">
+    <div class="concept-section">
+      <h2><span class="dot">i</span> The idea in one line</h2>
+      <p>Solving one giant problem is hard. Solving five tiny problems is easy. Decomposition means splitting a complex task into smaller parts you can tackle &mdash; and even hand off &mdash; one at a time.</p>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">ii</span> You already do this</h2>
+      <div class="everyday-grid">
+        <div class="everyday"><div class="ico">🎒</div><strong>Getting ready for school</strong><p>Pack the bag, eat breakfast, brush teeth, catch the bus &mdash; not one action, but a chain of small ones.</p></div>
+        <div class="everyday"><div class="ico">⚽</div><strong>Learning a sport</strong><p>A coach teaches passing, then shooting, then positioning &mdash; never "just play perfectly" all at once.</p></div>
+        <div class="everyday"><div class="ico">🧩</div><strong>A jigsaw puzzle</strong><p>You sort edges, then group by colour, then fill the middle. Smaller jobs inside the big one.</p></div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">▶</span> Hands-on activity</h2>
+      <p>Break a real task into sub-tasks. As you list good sub-steps, the checklist on the right lights up. Aim to cover at least four of the five key pieces.</p>
+
+      <div class="activity">
+        <span class="activity-tag">Activity · Task Breakdown</span>
+        <h3>Decompose: "Cook dinner for the family"</h3>
+        <p class="decomp-task">🎯 Big task: <span style="color:var(--accent-2)">Cook dinner for the family</span></p>
+        <div class="activity-stage">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;">
+            <div>
+              <div class="subtask-input-row">
+                <input type="text" id="dc-input" placeholder="Type one sub-task…" style="flex:1;min-width:140px;">
+                <button class="btn btn-mono" id="dc-add">Add</button>
+              </div>
+              <ul class="subtask-list" id="dc-list"></ul>
+            </div>
+            <div>
+              <p class="match-target">Key pieces a good breakdown covers:</p>
+              <ul class="checklist" id="dc-check"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="activity-actions">
+          <button class="btn btn-mono btn-mono-alt" id="dc-example">Show an example</button>
+          <button class="btn btn-mono btn-mono-alt" id="dc-clear">Clear</button>
+          <span class="feedback" id="dc-fb"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">→</span> Where this leads</h2>
+      <p>Once a problem is decomposed, each small part often turns out to follow a <a href="concept-pattern.html">pattern</a> you've seen before, and can be solved with a clear <a href="concept-algorithm.html">algorithm</a>. Decomposition is almost always step one.</p>
+      <div class="concept-nav-cards">
+        <a class="cnav current" href="concept-decomposition.html"><span class="cnav-n">CONCEPT 1</span><span class="cnav-t">Decomposition</span></a>
+        <a class="cnav" href="concept-pattern.html"><span class="cnav-n">CONCEPT 2</span><span class="cnav-t">Pattern Matching</span></a>
+        <a class="cnav" href="concept-abstraction.html"><span class="cnav-n">CONCEPT 3</span><span class="cnav-t">Abstraction</span></a>
+        <a class="cnav" href="concept-algorithm.html"><span class="cnav-n">CONCEPT 4</span><span class="cnav-t">Algorithm</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p>The Algorithm Workshop &mdash; a free computational thinking resource for middle &amp; high school.</p>
+  <p class="foot-small">Concept 1 of 4. Next: <a href="concept-pattern.html" style="color:var(--gold)">Pattern Matching →</a></p>
+</div></footer>
+
+<script src="concepts.js"></script>
+<a href="../../labs.html" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0b3d2e;color:#fff;padding:9px 14px;border-radius:7px;font:600 15px/1.2 sans-serif;text-decoration:none;border:2px solid #e0a526">Back to the course</a>
+</body>
+</html>

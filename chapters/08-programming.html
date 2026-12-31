@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. Programming: IGCSE Computer Science</title>
+<meta name="description" content="Turn a plan into instructions that run.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="home" href="../index.html">IGCSE Computer Science</a>
+<nav aria-label="Main"><select id="jump" aria-label="Go to a chapter"><option value="">Chapters</option><option value="../chapters/01-data-representation.html">1. Data representation</option><option value="../chapters/02-data-transmission.html">2. Data transmission</option><option value="../chapters/03-hardware.html">3. Hardware</option><option value="../chapters/04-software.html">4. Software</option><option value="../chapters/05-internet-and-its-uses.html">5. The internet and its uses</option><option value="../chapters/06-automated-and-emerging-technologies.html">6. Automated and emerging technologies</option><option value="../chapters/07-algorithm-design-and-problem-solving.html">7. Algorithm design and problem solving</option><option value="../chapters/08-programming.html">8. Programming</option><option value="../chapters/09-databases.html">9. Databases</option><option value="../chapters/10-boolean-logic.html">10. Boolean logic</option><option value="../chapters/11-programming-scenarios-practice.html">11. Programming scenarios practice</option></select><a href="../labs.html">Labs</a><a href="../glossary.html">Glossary</a></nav></header>
+<div class="chead"><div class="in"><div class="num" aria-hidden="true">8</div><div class="txt"><h1>Programming</h1><p>Turn a plan into instructions that run.</p><a class="btn" href="../slides/08-programming.pptx" download>Download the slides</a></div></div></div>
+<div class="page"><nav class="toc" aria-label="In this chapter"><ol><li><a href="#s8-1-8-3">Variables, types, input and output</a></li><li><a href="#s8-4">Operators</a></li><li><a href="#s8-5-8-6">Sequence and selection</a></li><li><a href="#s8-7-8-9">Iteration, totalling and counting</a></li><li><a href="#s8-10-8-11">Strings and nested statements</a></li><li><a href="#s8-12-8-14">Subroutines, library routines and maintainable code</a></li><li><a href="#s8-15">Arrays</a></li><li><a href="#s8-16">File handling</a></li><li><a href="#terms">Key terms</a></li><li><a href="#quiz">Quick quiz</a></li><li><a href="#exam">Exam practice</a></li><li><a href="#labs">More labs</a></li></ol></nav>
+<main class="ch" id="main" data-ch="8">
+<section class="hook"><h2>What can you build from only three ideas?</h2><p>Sequence, selection and iteration are enough to write any program. Find one of each in your favourite app.</p><h3 style="margin-bottom:8px">Tick what you can already do</h3><ul class="obj"><li><label><input type="checkbox" data-obj="0"> <span>Use variables, constants and the five data types</span></label></li><li><label><input type="checkbox" data-obj="1"> <span>Use input, output, operators and library routines</span></label></li><li><label><input type="checkbox" data-obj="2"> <span>Write sequence, selection, iteration and nested statements</span></label></li><li><label><input type="checkbox" data-obj="3"> <span>Total, count and handle strings</span></label></li><li><label><input type="checkbox" data-obj="4"> <span>Write procedures and functions with parameters</span></label></li><li><label><input type="checkbox" data-obj="5"> <span>Use 1D and 2D arrays and read and write files</span></label></li></ul></section>
+<section id="s8-1-8-3"><div class="shead"><span>8.1–8.3</span><h2>Variables, types, input and output</h2></div>
+<div class="blk"><h3>Variable or constant?</h3><div class="vs"><div><h4>Variable</h4><ul class="pts"><li>A named store in memory</li><li>Its value can change while the program runs</li><li>DECLARE Score : INTEGER</li><li>Score ← 0</li></ul></div><div><h4>Constant</h4><ul class="pts"><li>A named store in memory</li><li>Its value cannot change while the program runs</li><li>CONSTANT Pi ← 3.142</li><li>Change it once and it changes everywhere</li></ul></div></div></div>
+<div class="blk"><h3>Five data types</h3><div class="tw"><table><thead><tr><th scope="col">Type</th><th scope="col">Holds</th><th scope="col">Python</th><th scope="col">Example</th></tr></thead><tbody><tr><td>INTEGER</td><td>A whole number</td><td>int</td><td>42</td></tr><tr><td>REAL</td><td>A number with a decimal part</td><td>float</td><td>3.75</td></tr><tr><td>CHAR</td><td>A single character</td><td>str</td><td>'A'</td></tr><tr><td>STRING</td><td>Text</td><td>str</td><td>&quot;Mangalore&quot;</td></tr><tr><td>BOOLEAN</td><td>TRUE or FALSE</td><td>bool</td><td>TRUE</td></tr></tbody></table></div></div>
+<div class="blk"><h3>Input, process, output</h3><div class="codeblk"><div class="cd"><div class="tabs"><button type="button" aria-pressed="true" data-tab="0">Pseudocode</button><button type="button" aria-pressed="false" data-tab="1">Python</button></div><pre tabindex="0" data-run="pc" data-in="[&quot;3&quot;]"><span class="k">CONSTANT</span> Rate ← <span class="n">85</span>
+<span class="k">DECLARE</span> Dollars : <span class="k">REAL</span>
+<span class="k">OUTPUT</span> <span class="s">&quot;Amount in dollars&quot;</span>
+<span class="k">INPUT</span> Dollars
+<span class="k">OUTPUT</span> <span class="s">&quot;In rupees: &quot;</span>, Dollars * Rate</pre><pre tabindex="0" hidden>RATE = <span class="n">85</span>
+dollars = float(<span class="k">input</span>(<span class="s">&quot;Amount in dollars &quot;</span>))
+<span class="k">print</span>(<span class="s">&quot;In rupees:&quot;</span>, dollars * RATE)</pre><div class="runout"><button class="btn alt go" type="button">Run it with input 3</button></div></div><ul class="pts"><li>Tell the user what to type before each input.</li><li>Store every input in a variable.</li><li>Label the output so that the number means something.</li></ul></div></div>
+<div class="w" id="w-types"><header><h3>Which data type?</h3><p>Choose the best type for each piece of data.</p></header><div class="wb" data-w="types"><noscript>This activity needs JavaScript.</noscript></div></div></section>
+<section id="s8-4"><div class="shead"><span>8.4</span><h2>Operators</h2></div>
+<div class="blk"><h3>Arithmetic operators</h3><div class="tw"><table><thead><tr><th scope="col">Operator</th><th scope="col">Does</th><th scope="col">Example</th><th scope="col">Result</th></tr></thead><tbody><tr><td>+  −</td><td>Add, subtract</td><td>9 − 4</td><td>5</td></tr><tr><td>*  /</td><td>Multiply, divide</td><td>9 / 2</td><td>4.5</td></tr><tr><td>^</td><td>Raise to a power</td><td>2 ^ 5</td><td>32</td></tr><tr><td>MOD</td><td>Remainder after division</td><td>MOD(17, 5)</td><td>2</td></tr><tr><td>DIV</td><td>Whole-number part of a division</td><td>DIV(17, 5)</td><td>3</td></tr></tbody></table></div></div>
+<div class="blk"><h3>Comparison and Boolean operators</h3><div class="tw"><table><thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th><th scope="col">Example that is TRUE</th></tr></thead><tbody><tr><td>=   &lt;&gt;</td><td>Equal to, not equal to</td><td>3 &lt;&gt; 4</td></tr><tr><td>&lt;   &lt;=</td><td>Less than, less than or equal to</td><td>5 &lt;= 5</td></tr><tr><td>&gt;   &gt;=</td><td>Greater than, greater than or equal to</td><td>9 &gt; 2</td></tr><tr><td>AND</td><td>Both must be TRUE</td><td>5 &gt; 1 AND 2 &lt; 3</td></tr><tr><td>OR</td><td>At least one must be TRUE</td><td>5 &gt; 9 OR 2 &lt; 3</td></tr><tr><td>NOT</td><td>Reverses the value</td><td>NOT (5 &gt; 9)</td></tr></tbody></table></div></div>
+</section>
+<section id="s8-5-8-6"><div class="shead"><span>8.5–8.6</span><h2>Sequence and selection</h2></div>
+<div class="blk"><h3>IF: choose between paths</h3><div class="codeblk"><div class="cd"><div class="tabs"><button type="button" aria-pressed="true" data-tab="0">Pseudocode</button><button type="button" aria-pressed="false" data-tab="1">Python</button></div><pre tabindex="0" data-run="pc" data-in="[&quot;16&quot;]"><span class="k">INPUT</span> Temperature
+<span class="k">IF</span> Temperature &gt; <span class="n">30</span>
+  <span class="k">THEN</span>
+    <span class="k">OUTPUT</span> <span class="s">&quot;Fan on&quot;</span>
+  <span class="k">ELSE</span>
+    <span class="k">IF</span> Temperature &lt; <span class="n">18</span>
+      <span class="k">THEN</span>
+        <span class="k">OUTPUT</span> <span class="s">&quot;Heater on&quot;</span>
+      <span class="k">ELSE</span>
+        <span class="k">OUTPUT</span> <span class="s">&quot;All fine&quot;</span>
+    <span class="k">ENDIF</span>
+<span class="k">ENDIF</span></pre><pre tabindex="0" hidden>t = float(<span class="k">input</span>())
+<span class="k">if</span> t &gt; <span class="n">30</span>:
+    <span class="k">print</span>(<span class="s">&quot;Fan on&quot;</span>)
+<span class="k">elif</span> t &lt; <span class="n">18</span>:
+    <span class="k">print</span>(<span class="s">&quot;Heater on&quot;</span>)
+<span class="k">else</span>:
+    <span class="k">print</span>(<span class="s">&quot;All fine&quot;</span>)</pre><div class="runout"><button class="btn alt go" type="button">Run it with input 16</button></div></div><ul class="pts"><li>Only one path runs.</li><li>An IF inside another IF is a nested statement.</li><li>Every IF needs its own ENDIF.</li></ul></div></div>
+<div class="blk"><h3>CASE: one value, many options</h3><div class="codeblk"><div class="cd"><div class="tabs"><button type="button" aria-pressed="true" data-tab="0">Pseudocode</button><button type="button" aria-pressed="false" data-tab="1">Python</button></div><pre tabindex="0" data-run="pc" data-in="[&quot;2&quot;]"><span class="k">INPUT</span> Choice
+<span class="k">CASE</span> <span class="k">OF</span> Choice
+  <span class="n">1</span> : <span class="k">OUTPUT</span> <span class="s">&quot;New game&quot;</span>
+  <span class="n">2</span> : <span class="k">OUTPUT</span> <span class="s">&quot;Load game&quot;</span>
+  <span class="n">3</span> : <span class="k">OUTPUT</span> <span class="s">&quot;Settings&quot;</span>
+  <span class="k">OTHERWISE</span> <span class="k">OUTPUT</span> <span class="s">&quot;Not on the menu&quot;</span>
+<span class="k">ENDCASE</span></pre><pre tabindex="0" hidden>choice = int(<span class="k">input</span>())
+<span class="k">match</span> choice:
+    <span class="k">case</span> <span class="n">1</span>: <span class="k">print</span>(<span class="s">&quot;New game&quot;</span>)
+    <span class="k">case</span> <span class="n">2</span>: <span class="k">print</span>(<span class="s">&quot;Load game&quot;</span>)
+    <span class="k">case</span> <span class="n">3</span>: <span class="k">print</span>(<span class="s">&quot;Settings&quot;</span>)
+    <span class="k">case</span> _: <span class="k">print</span>(<span class="s">&quot;Not on the menu&quot;</span>)</pre><div class="runout"><button class="btn alt go" type="button">Run it with input 2</button></div></div><ul class="pts"><li>Compares one variable with a list of values.</li><li>OTHERWISE runs if nothing matches.</li><li>Easier to read than a long chain of IF statements.</li></ul></div></div>
+</section>
+<section id="s8-7-8-9"><div class="shead"><span>8.7–8.9</span><h2>Iteration, totalling and counting</h2></div>
+<div class="blk"><h3>Three loops, three uses</h3><div class="tw"><table><thead><tr><th scope="col">Loop</th><th scope="col">Condition is checked</th><th scope="col">Use it when</th></tr></thead><tbody><tr><td>FOR … TO … NEXT</td><td>Count-controlled</td><td>You know how many times</td></tr><tr><td>WHILE … DO … ENDWHILE</td><td>Before each pass (pre-condition)</td><td>It may need to run zero times</td></tr><tr><td>REPEAT … UNTIL</td><td>After each pass (post-condition)</td><td>It must run at least once</td></tr></tbody></table></div></div>
+<div class="blk"><h3>The same count in three ways</h3><div class="codeblk"><div class="cd"><pre tabindex="0" data-run="pc"><span class="k">FOR</span> N ← <span class="n">1</span> <span class="k">TO</span> <span class="n">3</span>
+  <span class="k">OUTPUT</span> N
+<span class="k">NEXT</span> N
+
+N ← <span class="n">1</span>
+<span class="k">WHILE</span> N &lt;= <span class="n">3</span> <span class="k">DO</span>
+  <span class="k">OUTPUT</span> N
+  N ← N + <span class="n">1</span>
+<span class="k">ENDWHILE</span>
+
+N ← <span class="n">1</span>
+<span class="k">REPEAT</span>
+  <span class="k">OUTPUT</span> N
+  N ← N + <span class="n">1</span>
+<span class="k">UNTIL</span> N &gt; <span class="n">3</span></pre><div class="runout"><button class="btn alt go" type="button">Run it</button></div></div><ul class="pts"><li>The FOR loop changes N for you.</li><li>WHILE and REPEAT need a line that changes N, or they never end.</li><li>The WHILE and REPEAT conditions are opposites.</li></ul></div></div>
+<div class="blk"><h3>Loop until the user stops</h3><div class="codeblk"><div class="cd"><pre tabindex="0" data-run="pc" data-in="[&quot;20&quot;,&quot;35.5&quot;,&quot;4.5&quot;,&quot;0&quot;]">Total ← <span class="n">0</span>
+Count ← <span class="n">0</span>
+<span class="k">OUTPUT</span> <span class="s">&quot;Enter prices, 0 to stop&quot;</span>
+<span class="k">INPUT</span> Price
+<span class="k">WHILE</span> Price &lt;&gt; <span class="n">0</span> <span class="k">DO</span>
+  Total ← Total + Price
+  Count ← Count + <span class="n">1</span>
+  <span class="k">INPUT</span> Price
+<span class="k">ENDWHILE</span>
+<span class="k">OUTPUT</span> Count, <span class="s">&quot; items cost &quot;</span>, Total</pre><div class="runout"><button class="btn alt go" type="button">Run it with input 20, 35.5, 4.5, 0</button></div></div><ul class="pts"><li>Input once before the loop and again at the end of it.</li><li>The stop value 0 is never added or counted.</li><li>Total and Count work together to give an average.</li></ul></div></div>
+<div class="w" id="w-runner8"><header><h3>Pseudocode playground</h3><p>Write and run Cambridge-style pseudocode in the browser. Choose an example or start your own.</p></header><div class="wb" data-w="runner8"><noscript>This activity needs JavaScript.</noscript></div></div></section>
+<section id="s8-10-8-11"><div class="shead"><span>8.10–8.11</span><h2>Strings and nested statements</h2></div>
+<div class="blk"><h3>String handling</h3><div class="tw"><table><thead><tr><th scope="col">Task</th><th scope="col">Pseudocode</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Length</td><td>LENGTH(&quot;Mango&quot;)</td><td>5</td></tr><tr><td>Part of a string</td><td>SUBSTRING(&quot;Mango&quot;, 1, 3)</td><td>&quot;Man&quot;</td></tr><tr><td>Upper case</td><td>UCASE(&quot;Mango&quot;)</td><td>&quot;MANGO&quot;</td></tr><tr><td>Lower case</td><td>LCASE(&quot;Mango&quot;)</td><td>&quot;mango&quot;</td></tr></tbody></table></div></div>
+<div class="blk"><h3>Nested: a loop with a decision inside</h3><div class="codeblk"><div class="cd"><div class="tabs"><button type="button" aria-pressed="true" data-tab="0">Pseudocode</button><button type="button" aria-pressed="false" data-tab="1">Python</button></div><pre tabindex="0" data-run="pc" data-in="[&quot;Mangoes grow on trees&quot;]"><span class="k">INPUT</span> Sentence
+Spaces ← <span class="n">0</span>
+<span class="k">FOR</span> P ← <span class="n">1</span> <span class="k">TO</span> LENGTH(Sentence)
+  <span class="k">IF</span> SUBSTRING(Sentence, P, <span class="n">1</span>) = <span class="s">&quot; &quot;</span>
+    <span class="k">THEN</span>
+      Spaces ← Spaces + <span class="n">1</span>
+  <span class="k">ENDIF</span>
+<span class="k">NEXT</span> P
+<span class="k">OUTPUT</span> Spaces + <span class="n">1</span>, <span class="s">&quot; words&quot;</span></pre><pre tabindex="0" hidden>sentence = <span class="k">input</span>()
+spaces = <span class="n">0</span>
+<span class="k">for</span> letter <span class="k">in</span> sentence:
+    <span class="k">if</span> letter == <span class="s">&quot; &quot;</span>:
+        spaces = spaces + <span class="n">1</span>
+<span class="k">print</span>(spaces + <span class="n">1</span>, <span class="s">&quot;words&quot;</span>)</pre><div class="runout"><button class="btn alt go" type="button">Run it with input Mangoes grow on trees</button></div></div><ul class="pts"><li>The IF runs once for each character.</li><li>SUBSTRING picks out one character.</li><li>Three spaces separate four words.</li><li>You will not need more than three levels of nesting.</li></ul></div></div>
+</section>
+<section id="s8-12-8-14"><div class="shead"><span>8.12–8.14</span><h2>Subroutines, library routines and maintainable code</h2></div>
+<div class="blk"><h3>Procedure or function?</h3><div class="vs"><div><h4>Procedure</h4><ul class="pts"><li>A named block of code that does a job</li><li>Does not return a value</li><li>Run with CALL</li><li>CALL ShowMenu()</li></ul></div><div><h4>Function</h4><ul class="pts"><li>A named block of code</li><li>Always returns one value</li><li>Used inside an expression</li><li>Area ← GetArea(4, 5)</li></ul></div></div></div>
+<div class="blk"><h3>Parameters pass data in</h3><div class="codeblk"><div class="cd"><div class="tabs"><button type="button" aria-pressed="true" data-tab="0">Pseudocode</button><button type="button" aria-pressed="false" data-tab="1">Python</button></div><pre tabindex="0" data-run="pc"><span class="k">FUNCTION</span> Square(N : <span class="k">INTEGER</span>) <span class="k">RETURNS</span> <span class="k">INTEGER</span>
+  <span class="k">RETURN</span> N * N
+<span class="k">ENDFUNCTION</span>
+
+<span class="k">PROCEDURE</span> Line(Size : <span class="k">INTEGER</span>)
+  Text ← <span class="s">&quot;&quot;</span>
+  <span class="k">FOR</span> I ← <span class="n">1</span> <span class="k">TO</span> Size
+    Text ← Text &amp; <span class="s">&quot;*&quot;</span>
+  <span class="k">NEXT</span> I
+  <span class="k">OUTPUT</span> Text
+<span class="k">ENDPROCEDURE</span>
+
+<span class="k">CALL</span> Line(<span class="n">5</span>)
+<span class="k">OUTPUT</span> <span class="s">&quot;6 squared is &quot;</span>, Square(<span class="n">6</span>)</pre><pre tabindex="0" hidden><span class="k">def</span> square(n):
+    <span class="k">return</span> n * n
+
+<span class="k">def</span> line(size):
+    <span class="k">print</span>(<span class="s">&quot;*&quot;</span> * size)
+
+line(<span class="n">5</span>)
+<span class="k">print</span>(<span class="s">&quot;6 squared is&quot;</span>, square(<span class="n">6</span>))</pre><div class="runout"><button class="btn alt go" type="button">Run it</button></div></div><ul class="pts"><li>N and Size are parameters.</li><li>The values 5 and 6 are sent when each subroutine is used.</li><li>Write once, use many times, fix in one place.</li></ul></div></div>
+<div class="blk"><h3>Scope and library routines</h3><dl class="facts"><div><dt>Local variable</dt><dd>Exists only inside the subroutine where it is declared.</dd></div><div><dt>Global variable</dt><dd>Can be used anywhere in the program.</dd></div><div><dt>ROUND(x, places)</dt><dd>Rounds to a number of decimal places. ROUND(4.8293, 2) is 4.83.</dd></div><div><dt>RANDOM()</dt><dd>A random number from 0 to 1. ROUND(RANDOM() * 6, 0) gives 0 to 6.</dd></div></dl></div>
+<div class="blk"><h3>Programs other people can understand</h3><dl class="facts"><div><dt>Meaningful identifiers</dt><dd>TotalMarks, not X.</dd></div><div><dt>Comments</dt><dd>Explain why a section exists. Start with //</dd></div><div><dt>Subroutines</dt><dd>One job in each, with a clear name.</dd></div><div><dt>Indentation</dt><dd>Shows which code belongs inside a loop or IF.</dd></div></dl></div>
+</section>
+<section id="s8-15"><div class="shead"><span>8.15</span><h2>Arrays</h2></div>
+<div class="blk"><h3>1D array: a list under one name</h3><div class="codeblk"><div class="cd"><div class="tabs"><button type="button" aria-pressed="true" data-tab="0">Pseudocode</button><button type="button" aria-pressed="false" data-tab="1">Python</button></div><pre tabindex="0" data-run="pc" data-in="[&quot;7&quot;,&quot;9&quot;,&quot;4&quot;,&quot;8&quot;,&quot;10&quot;]"><span class="k">DECLARE</span> Score : <span class="k">ARRAY</span>[<span class="n">1</span>:<span class="n">5</span>] <span class="k">OF</span> <span class="k">INTEGER</span>
+<span class="k">FOR</span> I ← <span class="n">1</span> <span class="k">TO</span> <span class="n">5</span>
+  <span class="k">INPUT</span> Score[I]
+<span class="k">NEXT</span> I
+<span class="k">OUTPUT</span> <span class="s">&quot;First: &quot;</span>, Score[<span class="n">1</span>]
+<span class="k">OUTPUT</span> <span class="s">&quot;Last: &quot;</span>, Score[<span class="n">5</span>]</pre><pre tabindex="0" hidden>score = []
+<span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(<span class="n">5</span>):
+    score.append(int(<span class="k">input</span>()))
+<span class="k">print</span>(<span class="s">&quot;First:&quot;</span>, score[<span class="n">0</span>])
+<span class="k">print</span>(<span class="s">&quot;Last:&quot;</span>, score[<span class="n">4</span>])</pre><div class="runout"><button class="btn alt go" type="button">Run it with input 7, 9, 4, 8, 10</button></div></div><ul class="pts"><li>All the elements have the same data type.</li><li>The index gives the position.</li><li>A loop variable can be the index.</li><li>The first index can be 1 or 0. Say which you use.</li></ul></div></div>
+<div class="blk"><h3>2D array: rows and columns</h3><div class="codeblk"><div class="cd"><pre tabindex="0" data-run="pc" data-in="[&quot;5&quot;,&quot;6&quot;,&quot;7&quot;,&quot;8&quot;,&quot;9&quot;,&quot;10&quot;]"><span class="k">DECLARE</span> Mark : <span class="k">ARRAY</span>[<span class="n">1</span>:<span class="n">2</span>, <span class="n">1</span>:<span class="n">3</span>] <span class="k">OF</span> <span class="k">INTEGER</span>
+<span class="k">FOR</span> Row ← <span class="n">1</span> <span class="k">TO</span> <span class="n">2</span>
+  <span class="k">FOR</span> Col ← <span class="n">1</span> <span class="k">TO</span> <span class="n">3</span>
+    <span class="k">INPUT</span> Mark[Row, Col]
+  <span class="k">NEXT</span> Col
+<span class="k">NEXT</span> Row
+<span class="k">FOR</span> Row ← <span class="n">1</span> <span class="k">TO</span> <span class="n">2</span>
+  Total ← <span class="n">0</span>
+  <span class="k">FOR</span> Col ← <span class="n">1</span> <span class="k">TO</span> <span class="n">3</span>
+    Total ← Total + Mark[Row, Col]
+  <span class="k">NEXT</span> Col
+  <span class="k">OUTPUT</span> <span class="s">&quot;Student &quot;</span>, Row, <span class="s">&quot; total &quot;</span>, Total
+<span class="k">NEXT</span> Row</pre><div class="runout"><button class="btn alt go" type="button">Run it with input 5, 6, 7, 8, 9, 10</button></div></div><ul class="pts"><li>Two indexes: row first, then column.</li><li>Use nested loops to visit every element.</li><li>Total is reset to 0 for each row.</li></ul></div></div>
+<div class="w" id="w-array2d"><header><h3>Seat finder</h3><p>Click a seat to see its two indexes and the code that reaches it.</p></header><div class="wb" data-w="array2d"><noscript>This activity needs JavaScript.</noscript></div></div></section>
+<section id="s8-16"><div class="shead"><span>8.16</span><h2>File handling</h2></div>
+<div class="blk"><h3>Files keep data after the program ends</h3><div class="codeblk"><div class="cd"><div class="tabs"><button type="button" aria-pressed="true" data-tab="0">Pseudocode</button><button type="button" aria-pressed="false" data-tab="1">Python</button></div><pre tabindex="0" data-run="pc"><span class="k">OPENFILE</span> <span class="s">&quot;best.txt&quot;</span> <span class="k">FOR</span> <span class="k">WRITE</span>
+<span class="k">WRITEFILE</span> <span class="s">&quot;best.txt&quot;</span>, <span class="s">&quot;Asha 97&quot;</span>
+<span class="k">CLOSEFILE</span> <span class="s">&quot;best.txt&quot;</span>
+
+<span class="k">OPENFILE</span> <span class="s">&quot;best.txt&quot;</span> <span class="k">FOR</span> <span class="k">READ</span>
+<span class="k">READFILE</span> <span class="s">&quot;best.txt&quot;</span>, Line
+<span class="k">CLOSEFILE</span> <span class="s">&quot;best.txt&quot;</span>
+<span class="k">OUTPUT</span> Line</pre><pre tabindex="0" hidden><span class="k">with</span> open(<span class="s">&quot;best.txt&quot;</span>, <span class="s">&quot;w&quot;</span>) <span class="k">as</span> f:
+    f.write(<span class="s">&quot;Asha 97&quot;</span>)
+
+<span class="k">with</span> open(<span class="s">&quot;best.txt&quot;</span>) <span class="k">as</span> f:
+    line = f.read()
+<span class="k">print</span>(line)</pre><div class="runout"><button class="btn alt go" type="button">Run it</button></div></div><ul class="pts"><li>Always open, use, then close.</li><li>Opening for WRITE replaces what was there.</li><li>Variables are lost when a program stops. Files are not.</li></ul></div></div>
+<div class="blk"><h3>Check yourself</h3><ol class="try"><li><span>What is MOD(23, 4) and DIV(23, 4)?</span><button class="reveal" type="button" aria-expanded="false" data-l="Show answer">Show answer</button><div class="ans" hidden>3 and 5</div></li><li><span>Which loop always runs at least once?</span><button class="reveal" type="button" aria-expanded="false" data-l="Show answer">Show answer</button><div class="ans" hidden>REPEAT … UNTIL</div></li><li><span>What is SUBSTRING(&quot;Computer&quot;, 4, 3)?</span><button class="reveal" type="button" aria-expanded="false" data-l="Show answer">Show answer</button><div class="ans" hidden>&quot;put&quot;</div></li><li><span>Give one benefit of using a constant.</span><button class="reveal" type="button" aria-expanded="false" data-l="Show answer">Show answer</button><div class="ans" hidden>Its value is changed in one place only, and cannot be changed by accident.</div></li></ol></div>
+</section>
+<section id="terms"><div class="shead"><h2>Key terms</h2></div><p>Say the meaning first, then turn the card.</p><div class="cards"><button type="button" class="fc" aria-pressed="false"><b>Variable</b><span hidden>A named store whose value can change while a program runs</span></button><button type="button" class="fc" aria-pressed="false"><b>Constant</b><span hidden>A named store whose value cannot change while a program runs</span></button><button type="button" class="fc" aria-pressed="false"><b>Selection</b><span hidden>Chooses which code to run, using IF or CASE</span></button><button type="button" class="fc" aria-pressed="false"><b>Iteration</b><span hidden>Repeats code</span></button><button type="button" class="fc" aria-pressed="false"><b>Pre-condition loop</b><span hidden>Checks its condition before each pass, so may run zero times</span></button><button type="button" class="fc" aria-pressed="false"><b>Post-condition loop</b><span hidden>Checks its condition after each pass, so runs at least once</span></button><button type="button" class="fc" aria-pressed="false"><b>Procedure</b><span hidden>A subroutine that does not return a value</span></button><button type="button" class="fc" aria-pressed="false"><b>Function</b><span hidden>A subroutine that returns a value</span></button><button type="button" class="fc" aria-pressed="false"><b>Parameter</b><span hidden>A value passed to a subroutine</span></button><button type="button" class="fc" aria-pressed="false"><b>Local variable</b><span hidden>Can be used only in the subroutine where it is declared</span></button><button type="button" class="fc" aria-pressed="false"><b>Array</b><span hidden>A set of items of the same data type under one identifier</span></button><button type="button" class="fc" aria-pressed="false"><b>Index</b><span hidden>The position of an element in an array</span></button></div></section>
+<section id="quiz"><div class="shead"><h2>Quick quiz</h2></div><div data-quiz><fieldset class="qz" data-a="1"><legend>1. Best data type for the price 49.99?</legend><button type="button" class="o" data-i="0">INTEGER</button><button type="button" class="o" data-i="1">REAL</button><button type="button" class="o" data-i="2">CHAR</button><button type="button" class="o" data-i="3">BOOLEAN</button><p class="say" aria-live="polite" data-why="It has a decimal part."></p></fieldset><fieldset class="qz" data-a="0"><legend>2. What is MOD(20, 6)?</legend><button type="button" class="o" data-i="0">2</button><button type="button" class="o" data-i="1">3</button><button type="button" class="o" data-i="2">3.33</button><button type="button" class="o" data-i="3">14</button><p class="say" aria-live="polite" data-why="6 × 3 = 18, remainder 2."></p></fieldset><fieldset class="qz" data-a="0"><legend>3. Which loop suits “exactly 12 times”?</legend><button type="button" class="o" data-i="0">FOR</button><button type="button" class="o" data-i="1">WHILE</button><button type="button" class="o" data-i="2">REPEAT</button><button type="button" class="o" data-i="3">CASE</button><p class="say" aria-live="polite" data-why="Count-controlled."></p></fieldset><fieldset class="qz" data-a="1"><legend>4. REPEAT … UNTIL X = 5 stops when…</legend><button type="button" class="o" data-i="0">X = 5 is FALSE</button><button type="button" class="o" data-i="1">X = 5 is TRUE</button><button type="button" class="o" data-i="2">X is 0</button><button type="button" class="o" data-i="3">It never stops</button><p class="say" aria-live="polite" data-why="It repeats until the condition is TRUE."></p></fieldset><fieldset class="qz" data-a="2"><legend>5. What does LENGTH(&quot;a b&quot;) return?</legend><button type="button" class="o" data-i="0">1</button><button type="button" class="o" data-i="1">2</button><button type="button" class="o" data-i="2">3</button><button type="button" class="o" data-i="3">4</button><p class="say" aria-live="polite" data-why="A space is a character."></p></fieldset><fieldset class="qz" data-a="0"><legend>6. What is the difference between a function and a procedure?</legend><button type="button" class="o" data-i="0">A function returns a value</button><button type="button" class="o" data-i="1">A procedure has parameters</button><button type="button" class="o" data-i="2">A function cannot use loops</button><button type="button" class="o" data-i="3">There is none</button><p class="say" aria-live="polite" data-why="Both can have parameters."></p></fieldset><fieldset class="qz" data-a="1"><legend>7. In Mark[2, 5], the 2 is usually…</legend><button type="button" class="o" data-i="0">The column</button><button type="button" class="o" data-i="1">The row</button><button type="button" class="o" data-i="2">The value</button><button type="button" class="o" data-i="3">The size</button><p class="say" aria-live="polite" data-why="Row first, then column."></p></fieldset><fieldset class="qz" data-a="1"><legend>8. Opening an existing file for WRITE…</legend><button type="button" class="o" data-i="0">Adds to it</button><button type="button" class="o" data-i="1">Replaces its contents</button><button type="button" class="o" data-i="2">Only reads it</button><button type="button" class="o" data-i="3">Renames it</button><p class="say" aria-live="polite" data-why="The old data is lost."></p></fieldset><fieldset class="qz" data-a="1"><legend>9. Which line makes a program easier to maintain?</legend><button type="button" class="o" data-i="0">X ← Y * Z</button><button type="button" class="o" data-i="1">Cost ← Price * Quantity</button><button type="button" class="o" data-i="2">A1 ← A2 * A3</button><button type="button" class="o" data-i="3">All the same</button><p class="say" aria-live="polite" data-why="Meaningful identifiers."></p></fieldset><p class="big" id="score" aria-live="polite"></p><button type="button" class="btn alt" id="again" hidden>Try the quiz again</button></div></section>
+<section id="exam"><div class="shead"><h2>Exam practice</h2></div><p>Write your answer first, then compare it with the mark points.</p><div class="ex"><p>1. Write a function in pseudocode called IsEven that takes an integer as a parameter and returns TRUE if it is even and FALSE if it is not. <span class="m">[4]</span></p><textarea aria-label="Your answer to question 1" data-ex="0"></textarea><button class="reveal" type="button" aria-expanded="false" data-l="Show mark points">Show mark points</button><div class="ans" hidden><ul class="pts"><li>FUNCTION header with a parameter and RETURNS BOOLEAN (1)</li><li>use of MOD(Number, 2) (1)</li><li>selection that compares the result with 0 (1)</li><li>RETURN of the correct Boolean value and ENDFUNCTION (1)</li></ul></div></div><div class="ex"><p>2. An array Temp[1:7] stores the temperature for each day of a week. Write pseudocode to output how many days were above 30. <span class="m">[4]</span></p><textarea aria-label="Your answer to question 2" data-ex="1"></textarea><button class="reveal" type="button" aria-expanded="false" data-l="Show mark points">Show mark points</button><div class="ans" hidden><ul class="pts"><li>Count set to 0 (1)</li><li>loop from 1 to 7 (1)</li><li>IF Temp[Index] &gt; 30 THEN add 1 to Count (1)</li><li>output Count after the loop (1)</li></ul></div></div><div class="ex"><p>3. Explain two ways to make a program easier to maintain. <span class="m">[4]</span></p><textarea aria-label="Your answer to question 3" data-ex="2"></textarea><button class="reveal" type="button" aria-expanded="false" data-l="Show mark points">Show mark points</button><div class="ans" hidden><ul class="pts"><li>Meaningful identifiers (1) so the purpose of each variable is clear (1)</li><li>Comments (1) that explain what a section does (1)</li><li>Subroutines (1) so code is changed in one place (1). Maximum 4 marks</li></ul></div></div></section>
+<section id="labs"><div class="shead"><h2>More labs</h2></div><ul class="lablist"><li><a href="../labs/complexities/index.html#loops"><strong>Algorithms are mostly loops</strong>Watch one loop, nested loops and a halving loop count their steps.</a></li><li><a href="../labs/algorithm-workshop/concept-gauss.html"><strong>Adding 1 to 200 the smart way</strong>Totalling with a loop, then with a clever formula.</a></li></ul></section>
+<div class="pn"><a class="btn alt" href="07-algorithm-design-and-problem-solving.html">Back to 7. Algorithm design and problem solving</a><a class="btn alt" href="09-databases.html">Next: 9. Databases</a></div>
+</main></div>
+<footer><div>Made for Grade 9 classes following Cambridge IGCSE Computer Science 0478. Explanations, examples and questions are original. Not endorsed by Cambridge. Your progress is saved only in this browser.</div></footer>
+<script src="../assets/course.js"></script>
+<script src="../assets/pseudo.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/widgets-coding.js"></script>
+<script>W.start()</script>
+</body>
+</html>

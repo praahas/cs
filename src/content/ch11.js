@@ -1,0 +1,44 @@
+module.exports={n:11,slug:'programming-scenarios-practice',title:'Programming scenarios practice',tag:'One long question, fifteen marks, a method that works every time.',
+hook:['15 marks, about 25 minutes, one blank page','What would you do in the first three minutes? Rank these: write code, read again, list the inputs, choose variable names.','Read twice, underline, list inputs, processes and outputs. Only then write code.'],
+obj:['Break a scenario into inputs, processes, outputs and storage','Turn each requirement into code','Add validation, prompts and comments','Check a solution against the scenario','Write complete solutions using arrays, loops and selection'],
+sections:[
+{id:'11.1',title:'How the scenario question works',blocks:[
+{t:'cards',title:'What to expect in Paper 2',items:[['Worth 15 marks','It is the last question and tests topics 7 to 10 together.'],['Your choice of language','Pseudocode, Python, Visual Basic or Java. This is the only question where program code earns marks.'],['Arrays are usually given','Use the names and sizes in the question exactly.'],['Comments count','You are asked to add comments that explain how your code works.']],note:'Source: the Cambridge 0478 syllabus for 2026 to 2028. All other Paper 2 coding answers must be in pseudocode.'},
+{t:'flow',title:'A five-step method',items:[['Read twice','Underline every instruction.'],['List','Inputs, processes, outputs and stored data.'],['Order','Decide what happens first, next and last.'],['Write','Code one requirement at a time, with a comment on each.'],['Tick','Go back to the scenario and tick each line you have met.']]}]},
+{id:'11.2',title:'Method 1: inputs, processes, outputs',w:[['ipo','Underline the scenario','Click each requirement and decide: input, process, output or storage.']],blocks:[
+{t:'worked',title:'The scenario: sports day',q:`Six teams each compete in four events. Each event gives 0 to 10 points. The 1D array Team[] holds the team names and the 2D array Points[] holds the points.
+Write a program that:`,steps:['inputs and validates the points for each team in each event','calculates the total for each team','outputs each team’s name and total','outputs the name of the team with the highest total'],ans:'Assume the array Team[] already holds the names. Use pseudocode or program code, and add comments.',note:'An original scenario in the style of the exam. Give learners 3 quiet minutes to underline.'},
+{t:'table',title:'Plan it before you code it',head:['Input','Process','Output','Storage'],rows:[['Points for 6 teams × 4 events','Check that each is from 0 to 10','A prompt for each input','Points[1:6, 1:4]'],['','Add the four points for each team','Team name and total','Total[1:6]'],['','Compare the totals to find the highest','Name of the winner','Best, BestTeam']],note:'Ask which control structures each process needs: nested FOR for input, REPEAT for validation, IF for the maximum.'}]},
+{id:'11.3',title:'Writing the code',w:[['runner11','Scenario workbench','Run the model answer, break it on purpose, then write your own for a new scenario.']],blocks:[
+{t:'code',title:'Step 1: input and validate',code:`// Input the points and check that they are 0 to 10
+FOR T ← 1 TO 6
+  Total[T] ← 0
+  FOR E ← 1 TO 4
+    REPEAT
+      OUTPUT Team[T], " event ", E, ": points 0 to 10"
+      INPUT Points[T, E]
+    UNTIL Points[T, E] >= 0 AND Points[T, E] <= 10
+    Total[T] ← Total[T] + Points[T, E]
+  NEXT E
+NEXT T`,points:['Nested FOR loops visit every team and event.','REPEAT asks again until the value is valid.','The total is built in the same loop.','Total[T] is set to 0 before each team.']},
+{t:'code',title:'Step 2: output totals and find the winner',code:`// Output each total and find the highest
+Best ← -1
+FOR T ← 1 TO 6
+  OUTPUT Team[T], " scored ", Total[T]
+  IF Total[T] > Best
+    THEN
+      Best ← Total[T]
+      BestTeam ← T
+  ENDIF
+NEXT T
+OUTPUT "Winner: ", Team[BestTeam]`,points:['Best starts below any possible total.','Store the position of the winner, not only the total.','The name comes from Team[] with that position.'],note:'Extension: what if two teams draw? The first is reported. Ask learners to output all winners.'},
+{t:'cards',title:'Where marks are lost',items:[['Input not stored','INPUT needs a variable or array element.'],['Totals not reset','Set the total to 0 for each team, not once at the start.'],['Wrong names','Use the array names in the question.'],['No messages','Every output needs words as well as a value.'],['Loop limits','Count: does it run the right number of times?'],['No validation','Reject bad data and ask again.']]}]},
+{id:'11.4',title:'Method 2: do it by hand first',blocks:[
+{t:'flow',title:'Act out the program',items:[['Pretend','Be the computer. Use small, real values.'],['Write down','Note every step you take, even the obvious ones.'],['Group','Find steps that repeat (loops) and choices (IF).'],['Convert','Turn each step into a line of code.']],note:'Good for learners who find it hard to start with a blank IPO table.'},
+{t:'cards',title:'Final checks',items:[['Inputs','All stored, with prompts?'],['Validation','Is bad data refused?'],['Processes','Is every calculation there?'],['Outputs','Are all results shown with a message?'],['Comments and names','Can a stranger follow it?'],['Scenario','Is every bullet ticked?']]},
+{t:'worked',title:'Your turn: the school library',q:`Class C has 30 students. The 1D array Student[] holds their names. The 2D array Books[] holds the number of books each student read in each of 3 terms. Write a program that:`,steps:['inputs and validates the number of books, from 0 to 50, for each student in each term','calculates and stores each student’s total','outputs the average total for the class, to 1 decimal place','outputs the names of all students who read more than 40 books'],ans:'15 marks, 25 minutes. A model answer is in the website workbench.',note:'Mark with the checklist first, then compare with the model answer.'},
+{t:'try',title:'Scenario skills',qs:[['Which loop is best for validating an input, and why?','REPEAT … UNTIL. The input is always needed at least once.'],['A question gives Name[1:20]. How many times should the loop run?','20'],['Why store the position of the highest value?','So that the matching name can be found in another array.']]}]}],
+key:[['Scenario','A description of a problem that a program must solve'],['Requirement','One thing the program must do'],['IPO table','Lists the inputs, processes and outputs before coding'],['Prompt','A message that tells the user what to enter'],['Parallel arrays','Arrays where the same index refers to the same person or item'],['Nested loop','A loop inside another loop, often used with 2D arrays'],['Comment','Text that explains code and is ignored when the program runs']],
+quiz:[['What should you do first?',['Write the code','Read the scenario twice and underline','Write the comments','Draw a truth table'],1,'Plan before coding.'],['Each of 25 students has 5 marks. Which array fits?',['Mark[1:25]','Mark[1:25, 1:5]','Mark[1:5]','Mark[1:125, 1:5]'],1,'Rows for students, columns for marks.'],['Where should Total ← 0 go for a total per student?',['Before both loops','Inside the outer loop, before the inner loop','Inside the inner loop','After both loops'],1,'It must be reset for each student.'],['Best structure to refuse invalid data?',['REPEAT … UNTIL','CASE','A single IF','A comment'],0,'It keeps asking.'],['Which question lets you answer in Python?',['Every Paper 2 question','Only the 15-mark scenario question','Only Paper 1','None'],1,'Syllabus for 2026 to 2028.'],['Name[7] and Age[7] refer to the same person. These are…',['Nested loops','Parallel arrays','Functions','Constants'],1,'Same index, same person.']],
+exam:[{q:'A cinema has 8 screens. The 1D array Film[] holds the name of the film on each screen. The 2D array Sold[] holds the tickets sold on each screen for each of 7 days. Each screen has 120 seats. Write a program that: inputs and validates the tickets sold; calculates the weekly total for each screen; outputs each film name with its total; outputs the film with the lowest total. Add comments.',m:15,ms:['Input for 8 screens and 7 days with nested loops and prompts','Validation from 0 to 120 that repeats until valid','Totals initialised and calculated for each screen','Totals stored in an array','Output of each film name with its total and a message','Correct algorithm for the minimum, with its position stored','Output of the film with the lowest total','Comments and meaningful identifiers. Use the level descriptions in the official mark schemes to award a mark out of 15']}],
+labs:[['algorithm-workshop/concept-decomposition.html','Decomposition','Warm up: break a big task into small ones.'],['complexities/index.html#choose','Choosing an algorithm','Which method would you pick for the job, and why?']]};

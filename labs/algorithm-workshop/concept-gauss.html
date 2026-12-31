@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding 1 to 200 the Smart Way · The Algorithm Workshop</title>
+<meta name="description" content="Add every number from 1 to 200 in three steps using the Gauss pairing trick — a classic example of algorithmic thinking over brute force.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-concept="gauss">
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">⌬</span><span class="brand-name">The Algorithm Workshop</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="concepts.html" class="active">Concepts</a>
+      <a href="algorithms.html">Simulator</a>
+      <a href="puzzles.html">Puzzles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="concept-hero">
+    <p class="concept-kicker">Bonus · Algorithmic Thinking in Action</p>
+    <h1>Add 1 to 200<br><em>without adding 200 times.</em></h1>
+    <p class="concept-lede">Your teacher says: "Add up every number from 1 to 200." The slow way is to add them one by one &mdash; 1+2 is 3, +3 is 6, +4 is 10… 199 additions later, you finish. But a 10-year-old named <strong>Carl Friedrich Gauss</strong> reportedly did it in seconds. The difference wasn't speed &mdash; it was a better <em>algorithm</em>.</p>
+  </section>
+
+  <section class="concept-body">
+
+    <div class="concept-section">
+      <h2><span class="dot">i</span> The clever idea: pair from the ends</h2>
+      <p>Instead of adding left to right, fold the list in half and pair the smallest with the largest, the second-smallest with the second-largest, and so on. Something magical happens: <strong>every pair adds up to the same number.</strong></p>
+
+      <div class="gauss-method-grid">
+        <div class="gauss-method">
+          <span class="gm-tag">Decomposition</span>
+          <h4>Break it into pairs</h4>
+          <p>Turn one long sum into many tiny, identical sums: (1+200), (2+199), (3+198)…</p>
+        </div>
+        <div class="gauss-method">
+          <span class="gm-tag">Pattern matching</span>
+          <h4>Spot the repeat</h4>
+          <p>Every single pair equals 201. That repeating value is the key to the shortcut.</p>
+        </div>
+        <div class="gauss-method">
+          <span class="gm-tag">Abstraction</span>
+          <h4>Forget the individual numbers</h4>
+          <p>You don't care what the numbers are anymore &mdash; only "how many pairs" and "what they each total".</p>
+        </div>
+        <div class="gauss-method">
+          <span class="gm-tag">Algorithm</span>
+          <h4>Write the formula</h4>
+          <p>Sum = (count of numbers × pair total) ÷ 2 &nbsp;→&nbsp; the whole job in one line.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">▶</span> Hands-on activity</h2>
+      <p>Drag the slider to choose how many numbers to add (1 to N). Watch the pairs form, see that they all share the same total, and follow the three-step calculation. Then jump straight to 200.</p>
+
+      <div class="activity">
+        <span class="activity-tag">Activity · The Pairing Machine</span>
+        <h3>Sum 1 to <span id="gs-n">10</span></h3>
+
+        <div class="slider-row">
+          <input type="range" id="gs-slider" class="gauss-slider" min="2" max="200" value="10" step="1">
+          <button class="btn btn-mono" id="gs-200">Jump to N = 200 →</button>
+        </div>
+
+        <div class="activity-stage">
+          <div class="pair-viz">
+            <p class="hint" style="text-align:center;">The numbers (outer pair highlighted):</p>
+            <div class="pair-numbers" id="gs-numbers"></div>
+            <div class="pair-readout">
+              <div class="pair-eq" id="gs-eq"></div>
+              <div class="pair-sum" id="gs-sum"></div>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid #244;margin:16px 0;">
+
+          <p class="hint">Now run the 3-step algorithm:</p>
+          <div class="calc-line">
+            <label>Step 1 — each pair adds up to:</label>
+            <span class="calc-pill" id="gs-paircount">11</span>
+          </div>
+          <div class="calc-line">
+            <label>Step 2 — how many pairs? (N ÷ 2):</label>
+            <span class="calc-pill" id="gs-numpairs">5</span>
+          </div>
+          <div class="calc-line">
+            <label>Step 3 — multiply &amp; halve: N × (pair total) ÷ 2:</label>
+            <span class="calc-pill" id="gs-formula"></span>
+          </div>
+          <div class="big-answer" id="gs-bigans">55</div>
+          <p class="hint" style="text-align:center;">↑ the total sum, computed in 3 operations instead of N additions.</p>
+        </div>
+
+        <h4 style="font-family:var(--font-disp);margin:6px 0;">Slow vs smart: how much work did you save?</h4>
+        <div class="race-grid">
+          <div class="race-col brute">
+            <h5>Add one by one</h5>
+            <div class="race-steps" id="gs-brute">9</div>
+            <div class="race-label">additions needed</div>
+          </div>
+          <div class="race-col smart">
+            <h5>Gauss's formula</h5>
+            <div class="race-steps" id="gs-smart">3</div>
+            <div class="race-label">operations needed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">=</span> So, 1 to 200 equals…</h2>
+      <p>Using the formula with N = 200: there are 200 numbers, each pair totals 201, and there are 100 pairs. So the sum is <strong>200 × 201 ÷ 2 = 40,200 ÷ 2 = 20,100</strong>. No matter how big the list gets, it's always the same three steps. That is the power of replacing effort with a good algorithm.</p>
+      <div class="activity-stage" style="text-align:center;">
+        <div class="pair-eq" style="margin-bottom:8px;">Sum(1…200) = <b style="color:var(--gold)">200 × 201 ÷ 2</b></div>
+        <div class="big-answer" style="margin:0;">20,100</div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">→</span> The general rule</h2>
+      <p>For <em>any</em> count of numbers from 1 to N, the sum is <strong>N × (N + 1) ÷ 2</strong>. Try it: 1 to 10 gives 10×11÷2 = 55. 1 to 100 gives 100×101÷2 = 5,050. You just learned a formula that programmers use constantly &mdash; and you can see exactly <em>why</em> it works.</p>
+      <div class="concept-nav-cards">
+        <a class="cnav" href="concept-decomposition.html"><span class="cnav-n">CONCEPT 1</span><span class="cnav-t">Decomposition</span></a>
+        <a class="cnav" href="concept-pattern.html"><span class="cnav-n">CONCEPT 2</span><span class="cnav-t">Pattern Matching</span></a>
+        <a class="cnav" href="concept-abstraction.html"><span class="cnav-n">CONCEPT 3</span><span class="cnav-t">Abstraction</span></a>
+        <a class="cnav" href="concept-algorithm.html"><span class="cnav-n">CONCEPT 4</span><span class="cnav-t">Algorithm</span></a>
+      </div>
+      <a href="puzzles.html" class="btn btn-primary big" style="margin-top:18px;">Test yourself on the 10 puzzles →</a>
+    </div>
+
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p>The Algorithm Workshop &mdash; a free computational thinking resource for middle &amp; high school.</p>
+  <p class="foot-small">The Gauss story is a classic. Whether or not it happened exactly this way, the maths is real &mdash; and so is the lesson.</p>
+</div></footer>
+
+<script src="concepts.js"></script>
+<a href="../../labs.html" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0b3d2e;color:#fff;padding:9px 14px;border-radius:7px;font:600 15px/1.2 sans-serif;text-decoration:none;border:2px solid #e0a526">Back to the course</a>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm Simulator · The Algorithm Workshop</title>
+<meta name="description" content="Interactive flowcharts and step-by-step C++ simulations of nine classic algorithms: smallest number, selection sort, perfect square, best fit, combinations, bubble sort, binary search, GCD/LCM, and the Sieve of Eratosthenes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">⌬</span><span class="brand-name">The Algorithm Workshop</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="algorithms.html" class="active">Simulator</a>
+      <a href="puzzles.html">Puzzles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="concept-hero" style="padding-bottom:0;">
+    <p class="concept-kicker">Interactive Flowcharts &amp; Simulations</p>
+    <h1 style="margin-bottom:12px;">The Algorithm Simulator</h1>
+    <p class="concept-lede">Pick an algorithm, read its flowchart, then run it step by step on your own data. Watch the matching flowchart box and C++ line light up as each step executes. Change the inputs and run it again &mdash; the simulation rebuilds instantly.</p>
+  </section>
+
+  <div class="algo-layout">
+    <!-- sidebar -->
+    <aside class="algo-menu">
+      <h3>Choose an algorithm</h3>
+      <div id="algo-menu-list"></div>
+    </aside>
+
+    <!-- main panel -->
+    <section class="algo-panel">
+      <h2 id="ap-title">—</h2>
+      <p class="ap-sub" id="ap-sub">—</p>
+      <p class="algo-desc" id="ap-desc">—</p>
+
+      <div class="algo-tabs">
+        <button class="algo-tab active" data-tab="flow">📊 Flowchart</button>
+        <button class="algo-tab" data-tab="sim">▶ Simulation</button>
+        <button class="algo-tab" data-tab="code">{ } C++ Code</button>
+      </div>
+
+      <!-- FLOWCHART PANE -->
+      <div class="algo-tabpane active" data-pane="flow">
+        <div class="flow-wrap"><div id="flow-host"></div></div>
+        <p class="builder-note">Legend: <strong>rounded</strong> = start/end · <strong>parallelogram</strong> = input/output · <strong>rectangle</strong> = process · <strong>diamond</strong> = decision. Run the simulation and the active box highlights in orange.</p>
+      </div>
+
+      <!-- SIMULATION PANE -->
+      <div class="algo-tabpane" data-pane="sim">
+        <div class="sim-wrap">
+          <div class="sim-input-row">
+            <label id="sim-input-label">Input:</label>
+            <input type="text" id="sim-input" style="flex:1;min-width:160px;">
+            <span id="sim-extra-wrap" style="display:none;align-items:center;gap:8px;">
+              <label id="sim-extra-label"></label>
+              <input type="text" id="sim-extra" style="width:90px;">
+            </span>
+            <button class="btn btn-mono" id="sim-run">↻ Load</button>
+          </div>
+
+          <div class="sim-stage" id="sim-stage"></div>
+
+          <div class="sim-controls">
+            <button class="btn btn-mono btn-mono-alt" id="sim-back">◀ Back</button>
+            <button class="btn btn-mono" id="sim-play">▶ Play</button>
+            <button class="btn btn-mono btn-mono-alt" id="sim-step">Step ▶</button>
+            <button class="btn btn-mono btn-mono-alt" id="sim-reset">⟲ Reset</button>
+            <label class="hint" style="margin-left:8px;">Speed</label>
+            <input type="range" id="sim-speed" min="100" max="1600" value="850" style="accent-color:var(--accent);width:120px;">
+            <span class="sim-progress" id="sim-progress"></span>
+          </div>
+
+          <div class="sim-status" id="sim-status">Press Play or Step to run the simulation.</div>
+        </div>
+      </div>
+
+      <!-- C++ CODE PANE -->
+      <div class="algo-tabpane" data-pane="code">
+        <div id="pseudo-host"></div>
+        <p class="builder-note">This is real C++. As the simulation runs, the line currently executing is highlighted &mdash; switch to the Simulation tab and step through to see it move.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p>The Algorithm Workshop &mdash; a free computational thinking resource for middle &amp; high school.</p>
+  <p class="foot-small">Tip: open the Flowchart and Simulation side by side in two tabs to connect the diagram with the action.</p>
+</div></footer>
+
+<script src="algorithms.js"></script>
+<a href="../../labs.html" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0b3d2e;color:#fff;padding:9px 14px;border-radius:7px;font:600 15px/1.2 sans-serif;text-decoration:none;border:2px solid #e0a526">Back to the course</a>
+</body>
+</html>

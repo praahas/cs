@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequential Logic Bench</title>
+<style>
+  :root{
+    --ink:#12161c; --panel:#1b2129; --panel2:#232b35; --line:#31404f;
+    --hi:#e8eef4; --mut:#8fa3b5; --wire:#4a5c6e;
+    --hot:#ff5d47; --cold:#2fb6ff; --live:#43e08a; --amber:#ffc24b;
+    --mono:'DM Mono',ui-monospace,'Cascadia Code',Menlo,monospace;
+    --sans:'Space Grotesk',system-ui,sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 70% -10%,#1c2530,#0d1117 60%);
+    color:var(--hi);font-family:var(--sans);line-height:1.5;padding:0 0 60px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:34px 0 8px;border-bottom:1px solid var(--line)}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.32em;color:var(--cold);text-transform:uppercase}
+  h1{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:-.02em;margin:6px 0}
+  .sub{color:var(--mut);max-width:640px}
+  nav{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 8px;position:sticky;top:0;background:#0d1117ee;
+    backdrop-filter:blur(8px);padding:10px 0;z-index:20;border-bottom:1px solid var(--line)}
+  nav button{font-family:var(--mono);font-size:12.5px;background:transparent;color:var(--mut);
+    border:1px solid var(--line);border-radius:20px;padding:7px 13px;cursor:pointer;transition:.15s}
+  nav button:hover{color:var(--hi);border-color:var(--wire)}
+  nav button.on{background:var(--cold);color:#06121c;border-color:var(--cold);font-weight:500}
+  section{display:none;padding:26px 0;animation:fade .3s}
+  section.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  h2{font-size:24px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  h2 .tag{font-family:var(--mono);font-size:11px;color:var(--cold);border:1px solid var(--line);
+    padding:2px 8px;border-radius:6px;font-weight:400;letter-spacing:.1em}
+  .lede{color:var(--mut);margin:8px 0 20px;max-width:720px}
+  .bench{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+  @media(max-width:820px){.bench{grid-template-columns:1fr}}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+  .side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .ctrl{display:flex;flex-direction:column;gap:14px}
+  .row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .lbl{font-family:var(--mono);font-size:13px;color:var(--mut)}
+  .lbl b{color:var(--hi)}
+  /* toggle */
+  .tog{--w:58px;position:relative;width:var(--w);height:30px;background:var(--panel2);
+    border:1px solid var(--line);border-radius:20px;cursor:pointer;transition:.2s;flex:none}
+  .tog::after{content:'';position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;
+    background:var(--wire);transition:.18s}
+  .tog.hi{background:var(--live)}
+  .tog.hi::after{transform:translateX(28px);background:#08160d}
+  .tog .t{position:absolute;top:6px;font-family:var(--mono);font-size:11px;font-weight:500}
+  .tog .t.l{left:9px;color:#06121c;opacity:0}
+  .tog .t.r{right:9px;color:var(--mut)}
+  .tog.hi .t.l{opacity:1}.tog.hi .t.r{opacity:0}
+  .btn{font-family:var(--mono);font-size:13px;background:var(--panel2);color:var(--hi);
+    border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--cold);color:var(--cold)}
+  .btn.clk{background:var(--amber);color:#1a1204;border-color:var(--amber);font-weight:500}
+  .btn.clk:hover{filter:brightness(1.1)}
+  .btn.danger:hover{border-color:var(--hot);color:var(--hot)}
+  /* outputs */
+  .out{display:flex;gap:14px;margin-top:4px}
+  .led{flex:1;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 4px}
+  .led .n{font-family:var(--mono);font-size:12px;color:var(--mut)}
+  .led .v{font-family:var(--mono);font-size:30px;font-weight:500;margin-top:2px;transition:.12s}
+  .led.hi .v{color:var(--live);text-shadow:0 0 16px #43e08a66}
+  .led.lo .v{color:var(--wire)}
+  .led.x{border-color:var(--hot)}
+  .led.x .v{color:var(--hot);text-shadow:0 0 16px #ff5d4766}
+  /* circuit svg */
+  svg.ckt{width:100%;height:auto;display:block}
+  .wire{stroke:var(--wire);stroke-width:2.5;fill:none;transition:stroke .12s}
+  .wire.on{stroke:var(--live)}
+  .gate{fill:var(--panel2);stroke:var(--line);stroke-width:2}
+  .glab{fill:var(--mut);font-family:var(--mono);font-size:13px}
+  .plab{fill:var(--hi);font-family:var(--mono);font-size:14px;font-weight:500}
+  .node{fill:var(--wire)}.node.on{fill:var(--live)}
+  /* clock viz */
+  .clkbar{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--mut)}
+  .pulse{width:16px;height:16px;border-radius:50%;background:var(--wire);transition:.1s}
+  .pulse.hi{background:var(--amber);box-shadow:0 0 14px var(--amber)}
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+  th{background:var(--panel2);color:var(--cold);font-weight:500;font-size:12px;letter-spacing:.05em}
+  td{color:var(--hi)}
+  tr.cur td{background:#2fb6ff1a}
+  td.no{color:var(--hot)}
+  td.q{color:var(--live)}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  @media(max-width:820px){.tabs2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card h3{font-size:14px;font-family:var(--mono);color:var(--cold);letter-spacing:.06em;
+    text-transform:uppercase;font-weight:500;margin-bottom:4px}
+  .card p{font-size:13px;color:var(--mut);margin-bottom:6px}
+  .note{background:var(--panel);border-left:3px solid var(--cold);border-radius:0 10px 10px 0;
+    padding:14px 16px;margin:16px 0;font-size:14px;color:var(--mut)}
+  .note b{color:var(--hi)}
+  .warn{border-left-color:var(--hot)}
+  .warn b{color:var(--hot)}
+  .ok{border-left-color:var(--live)}
+  .flag{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:5px;margin-left:6px}
+  .flag.bad{background:#ff5d4722;color:var(--hot)}
+  .flag.good{background:#43e08a22;color:var(--live)}
+  /* race demo */
+  .racegrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.racegrid{grid-template-columns:1fr}}
+  .osc{font-family:var(--mono);font-size:13px;background:#0c1015;border:1px solid var(--line);
+    border-radius:10px;padding:14px;min-height:120px;white-space:pre-wrap;line-height:1.9;color:var(--mut)}
+  .osc .step{color:var(--hi)}
+  .osc .flip{color:var(--hot);font-weight:500}
+  .osc .stable{color:var(--live);font-weight:500}
+  .ff{font-size:12.5px}
+  small.hint{color:var(--mut);font-size:12px;font-family:var(--mono)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{border:none;border-radius:0;background:transparent;padding:8px 14px}
+  .seg button.on{background:var(--cold);color:#06121c}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kick">Digital Logic · Sequential Circuits</div>
+  <h1>Sequential Logic Bench</h1>
+  <p class="sub">A live simulator for latches and flip-flops. Toggle inputs, pulse the clock, and watch state, race conditions, and master–slave timing resolve in real time.</p>
+</header>
+
+<nav id="nav"></nav>
+
+<!-- ============ SECTIONS INJECTED / STATIC ============ -->
+
+<!-- RS LATCH -->
+<section id="rslatch">
+  <h2>RS Latch <span class="tag">NOR · ACTIVE-HIGH</span></h2>
+  <p class="lede">A pair of cross-coupled NOR gates. <b>S</b> sets Q=1, <b>R</b> resets Q=0. Asynchronous — no clock. Driving R=S=1 is <b>forbidden</b>: both outputs go 0 and the next state is undefined.</p>
+  <div class="bench">
+    <div class="stage" id="rslatch-stage"></div>
+    <div class="side"><div class="ctrl" id="rslatch-ctrl"></div></div>
+  </div>
+  <div class="tabs2">
+    <div class="card"><h3>Characteristic Table</h3><div id="rslatch-tt"></div></div>
+    <div class="card"><h3>Behaviour</h3>
+      <p><b>S=0 R=0</b> → hold (memory)</p>
+      <p><b>S=1 R=0</b> → set, Q=1</p>
+      <p><b>S=0 R=1</b> → reset, Q=0</p>
+      <p><b>S=1 R=1</b> → forbidden, Q=Q'=0</p>
+    </div>
+  </div>
+</section>
+
+<!-- R'S' LATCH -->
+<section id="rsbar">
+  <h2>R̄S̄ Latch <span class="tag">NAND · ACTIVE-LOW</span></h2>
+  <p class="lede">Cross-coupled NAND gates. Inputs are active-<b>low</b>: pull <b>S̄</b> low to set, <b>R̄</b> low to reset. Holding both inputs low (S̄=R̄=0) is the forbidden state here.</p>
+  <div class="bench">
+    <div class="stage" id="rsbar-stage"></div>
+    <div class="side"><div class="ctrl" id="rsbar-ctrl"></div></div>
+  </div>
+  <div class="tabs2">
+    <div class="card"><h3>Characteristic Table</h3><div id="rsbar-tt"></div></div>
+    <div class="card"><h3>Behaviour</h3>
+      <p><b>S̄=1 R̄=1</b> → hold (memory)</p>
+      <p><b>S̄=0 R̄=1</b> → set, Q=1</p>
+      <p><b>S̄=1 R̄=0</b> → reset, Q=0</p>
+      <p><b>S̄=0 R̄=0</b> → forbidden, Q=Q'=1</p>
+    </div>
+  </div>
+</section>
+
+<!-- RS FLIP FLOP -->
+<section id="rsff">
+  <h2>RS Flip-Flop <span class="tag">CLOCKED</span></h2>
+  <p class="lede">The RS latch gated by a clock. Inputs only take effect while <b>CLK=1</b>. Set R and S, then pulse the clock to commit the change — nothing happens between pulses.</p>
+  <div class="bench">
+    <div class="stage" id="rsff-stage"></div>
+    <div class="side"><div class="ctrl" id="rsff-ctrl"></div></div>
+  </div>
+  <div class="tabs2">
+    <div class="card"><h3>Characteristic Table</h3><div id="rsff-tt"></div></div>
+    <div class="card"><h3>Excitation Table</h3><div id="rsff-ex"></div></div>
+  </div>
+</section>
+
+<!-- JK FLIP FLOP + RACE -->
+<section id="jk">
+  <h2>JK Flip-Flop <span class="tag">RACE CONDITION</span></h2>
+  <p class="lede">The JK fixes the forbidden RS state: <b>J=K=1</b> now means <b>toggle</b>. But a simple level-triggered JK creates a new problem — while the clock is high, the toggle output feeds back and toggles again... and again. This is the <b>race condition</b>.</p>
+
+  <div class="seg" style="margin-bottom:16px">
+    <button class="on" data-jk="simple" onclick="setJKMode('simple')">Simple JK (level)</button>
+    <button data-jk="master" onclick="setJKMode('master')">Master–Slave JK</button>
+  </div>
+
+  <div class="bench">
+    <div class="stage" id="jk-stage"></div>
+    <div class="side"><div class="ctrl" id="jk-ctrl"></div></div>
+  </div>
+
+  <div class="note warn" id="jk-verdict"></div>
+
+  <div class="tabs2">
+    <div class="card"><h3>Characteristic Table</h3><div id="jk-tt"></div></div>
+    <div class="card"><h3>Excitation Table</h3><div id="jk-ex"></div></div>
+  </div>
+
+  <h3 style="font-family:var(--mono);color:var(--cold);margin:26px 0 6px;letter-spacing:.06em">RACE CONDITION SIMULATOR</h3>
+  <p class="lede" style="margin-bottom:12px">Set J=K=1, then run a clock pulse and watch what happens <b>while CLK is held high</b>. In simple JK the output oscillates; master–slave latches once.</p>
+  <div class="racegrid">
+    <div class="card">
+      <h3>Simple JK — CLK held HIGH</h3>
+      <div class="osc" id="race-simple">Press “Run pulse” with J=K=1.</div>
+    </div>
+    <div class="card">
+      <h3>Master–Slave JK — same pulse</h3>
+      <div class="osc" id="race-master">Press “Run pulse” with J=K=1.</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+    <button class="btn clk" onclick="runRace()">▶ Run pulse (J=K=1)</button>
+    <button class="btn" onclick="clearRace()">Reset trace</button>
+  </div>
+  <div class="note ok" style="margin-top:18px"><b>The fix:</b> A master–slave flip-flop is two latches in series. The <b>master</b> reads the inputs on the rising edge (CLK=1) but the <b>slave</b> only copies the master on the falling edge (CLK=0). Because the two never listen at the same time, the feedback loop can’t re-trigger inside one clock period — exactly one toggle per pulse.</div>
+</section>
+
+<!-- D FLIP FLOP -->
+<section id="d">
+  <h2>D Flip-Flop <span class="tag">DATA · DELAY</span></h2>
+  <p class="lede">One data input. On each clock edge, <b>Q takes the value of D</b> — full stop. No forbidden states, no toggle. It’s the workhorse register cell: “store this bit.”</p>
+  <div class="bench">
+    <div class="stage" id="d-stage"></div>
+    <div class="side"><div class="ctrl" id="d-ctrl"></div></div>
+  </div>
+  <div class="tabs2">
+    <div class="card"><h3>Characteristic Table</h3><div id="d-tt"></div></div>
+    <div class="card"><h3>Excitation Table</h3><div id="d-ex"></div></div>
+  </div>
+</section>
+
+<!-- T FLIP FLOP -->
+<section id="t">
+  <h2>T Flip-Flop <span class="tag">TOGGLE</span></h2>
+  <p class="lede">One input, <b>T</b>. On each clock edge: T=0 holds, <b>T=1 toggles</b>. Built by tying J and K together on a JK. The basis of counters and frequency dividers.</p>
+  <div class="bench">
+    <div class="stage" id="t-stage"></div>
+    <div class="side"><div class="ctrl" id="t-ctrl"></div></div>
+  </div>
+  <div class="tabs2">
+    <div class="card"><h3>Characteristic Table</h3><div id="t-tt"></div></div>
+    <div class="card"><h3>Excitation Table</h3><div id="t-ex"></div></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ================= UI HELPERS ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+
+function toggle(label,state,onChange,labels=['1','0']){
+  const row=el('div','row');
+  const l=el('div','lbl',`<b>${label}</b>`);
+  const t=el('div','tog'+(state?' hi':''));
+  t.innerHTML=`<span class="t l">${labels[0]}</span><span class="t r">${labels[1]}</span>`;
+  t.onclick=()=>{onChange(!t.classList.contains('hi'));};
+  row.append(l,t); return {row,t};
+}
+function ledPair(){
+  const wrap=el('div','out');
+  const q=el('div','led'); q.innerHTML='<div class="n">Q</div><div class="v">0</div>';
+  const qb=el('div','led');qb.innerHTML='<div class="n">Q\u0304</div><div class="v">1</div>';
+  wrap.append(q,qb); return {wrap,q,qb};
+}
+function setLed(led,val,forbidden){
+  const v=led.querySelector('.v'); v.textContent=val;
+  led.classList.remove('hi','lo','x');
+  if(forbidden)led.classList.add('x');
+  else led.classList.add(val?'hi':'lo');
+}
+
+/* ================= NAV ================= */
+const SEC=[
+  ['rslatch','RS Latch'],['rsbar','R̄S̄ Latch'],['rsff','RS Flip-Flop'],
+  ['jk','JK + Race'],['d','D Flip-Flop'],['t','T Flip-Flop']
+];
+const nav=$('#nav');
+SEC.forEach(([id,name],i)=>{
+  const b=el('button',i===0?'on':'',name);
+  b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));
+    $('#'+id).classList.add('show');window.scrollTo({top:0,behavior:'smooth'});};
+  nav.append(b);
+});
+$('#rslatch').classList.add('show');
+
+/* ================= TABLE BUILDER ================= */
+function table(headers,rows){
+  let h='<table><thead><tr>'+headers.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
+  rows.forEach(r=>{
+    h+='<tr>'+r.map(c=>{
+      if(typeof c==='object')return `<td class="${c.cls||''}">${c.v}</td>`;
+      return `<td>${c}</td>`;
+    }).join('')+'</tr>';
+  });
+  return h+'</tbody></table>';
+}
+
+/* ================= 1. RS LATCH ================= */
+(function(){
+  let S=0,R=0,Q=0;
+  const stage=$('#rslatch-stage'), ctrl=$('#rslatch-ctrl');
+  const leds=ledPair();
+  function compute(){
+    let forbidden=(S&&R);
+    if(S&&!R)Q=1; else if(R&&!S)Q=0; // else hold
+    let q=forbidden?0:Q, qb=forbidden?0:(Q^1);
+    setLed(leds.q,q,forbidden);setLed(leds.qb,qb,forbidden);
+    stage.querySelector('.status').innerHTML=forbidden
+      ?'<span class="flag bad">FORBIDDEN — Q=Q̄=0</span>'
+      :(S||R?'<span class="flag good">'+(S?'SET':'RESET')+'</span>':'<span style="color:var(--mut);font-family:var(--mono);font-size:12px">HOLD (memory)</span>');
+  }
+  stage.innerHTML='<div style="font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:14px">Cross-coupled NOR · asynchronous</div><div class="status" style="margin-bottom:16px"></div>';
+  stage.append(leds.wrap);
+  const sT=toggle('S — Set',0,v=>{S=v?1:0;sT.t.classList.toggle('hi',S);compute();});
+  const rT=toggle('R — Reset',0,v=>{R=v?1:0;rT.t.classList.toggle('hi',R);compute();});
+  ctrl.append(sT.row,rT.row);
+  $('#rslatch-tt').innerHTML=table(['S','R','Q(next)','Note'],[
+    ['0','0',{v:'Q',cls:'q'},'Hold'],
+    ['0','1','0','Reset'],
+    ['1','0','1','Set'],
+    ['1','1',{v:'?',cls:'no'},{v:'Forbidden',cls:'no'}]
+  ]);
+  compute();
+})();
+
+/* ================= 2. R'S' LATCH ================= */
+(function(){
+  let Sb=1,Rb=1,Q=0;
+  const stage=$('#rsbar-stage'), ctrl=$('#rsbar-ctrl');
+  const leds=ledPair();
+  function compute(){
+    let forbidden=(!Sb&&!Rb);
+    if(!Sb&&Rb)Q=1; else if(!Rb&&Sb)Q=0;
+    let q=forbidden?1:Q, qb=forbidden?1:(Q^1);
+    setLed(leds.q,q,forbidden);setLed(leds.qb,qb,forbidden);
+    stage.querySelector('.status').innerHTML=forbidden
+      ?'<span class="flag bad">FORBIDDEN — Q=Q̄=1</span>'
+      :((!Sb||!Rb)?'<span class="flag good">'+(!Sb?'SET':'RESET')+'</span>':'<span style="color:var(--mut);font-family:var(--mono);font-size:12px">HOLD (memory)</span>');
+  }
+  stage.innerHTML='<div style="font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:14px">Cross-coupled NAND · active-low</div><div class="status" style="margin-bottom:16px"></div>';
+  stage.append(leds.wrap);
+  const sT=toggle('S̄ — Set (active-low)',1,v=>{Sb=v?1:0;sT.t.classList.toggle('hi',Sb);compute();});
+  const rT=toggle('R̄ — Reset (active-low)',1,v=>{Rb=v?1:0;rT.t.classList.toggle('hi',Rb);compute();});
+  sT.t.classList.add('hi');rT.t.classList.add('hi');
+  ctrl.append(sT.row,rT.row);
+  $('#rsbar-tt').innerHTML=table(['S̄','R̄','Q(next)','Note'],[
+    ['1','1',{v:'Q',cls:'q'},'Hold'],
+    ['0','1','1','Set'],
+    ['1','0','0','Reset'],
+    ['0','0',{v:'?',cls:'no'},{v:'Forbidden',cls:'no'}]
+  ]);
+  compute();
+})();
+
+/* ================= 3. RS FLIP FLOP (clocked) ================= */
+(function(){
+  let S=0,R=0,Q=0,clk=0;
+  const stage=$('#rsff-stage'), ctrl=$('#rsff-ctrl');
+  const leds=ledPair();
+  function render(msg){
+    setLed(leds.q,Q,false);setLed(leds.qb,Q^1,false);
+    stage.querySelector('.status').innerHTML=msg||'';
+  }
+  function pulse(){
+    // sample while clk high
+    let forbidden=(S&&R);
+    if(forbidden){render('<span class="flag bad">R=S=1 forbidden — output invalid</span>');return;}
+    if(S&&!R)Q=1; else if(R&&!S)Q=0; // hold otherwise
+    render('<span class="flag good">CLK ↑ committed</span>');
+  }
+  stage.innerHTML='<div class="clkbar" style="margin-bottom:14px">CLK <span class="pulse" id="rsff-p"></span> gated — inputs act only on pulse</div><div class="status" style="margin-bottom:16px"></div>';
+  stage.append(leds.wrap);
+  const sT=toggle('S',0,v=>{S=v?1:0;sT.t.classList.toggle('hi',S);});
+  const rT=toggle('R',0,v=>{R=v?1:0;rT.t.classList.toggle('hi',R);});
+  const clkBtn=el('button','btn clk','⏻ Pulse CLK');
+  clkBtn.onclick=()=>{const p=$('#rsff-p');p.classList.add('hi');setTimeout(()=>p.classList.remove('hi'),180);pulse();};
+  ctrl.append(sT.row,rT.row,clkBtn);
+  $('#rsff-tt').innerHTML=table(['S','R','Q(next)'],[
+    ['0','0',{v:'Q',cls:'q'}],['0','1','0'],['1','0','1'],['1','1',{v:'?',cls:'no'}]
+  ]);
+  $('#rsff-ex').innerHTML=table(['Q','Q(next)','S','R'],[
+    ['0','0','0','X'],['0','1','1','0'],['1','0','0','1'],['1','1','X','0']
+  ]);
+  render('');
+})();
+
+/* ================= 4. JK FLIP FLOP + RACE ================= */
+let jkMode='simple';
+(function(){
+  window.JK={J:0,K:0,Q:0};
+  const stage=$('#jk-stage'), ctrl=$('#jk-ctrl');
+  const leds=ledPair();
+  function verdict(){
+    const v=$('#jk-verdict');
+    if(jkMode==='simple'){
+      v.className='note warn';
+      v.innerHTML='<b>Simple JK ⚠ race hazard:</b> level-triggered. With J=K=1, holding CLK high lets Q toggle repeatedly through the feedback path — the final state is unpredictable and depends on gate delays vs. pulse width.';
+    }else{
+      v.className='note ok';
+      v.innerHTML='<b>Master–Slave ✓ race-free:</b> master samples on CLK↑, slave updates on CLK↓. The two latches never conduct together, so J=K=1 yields exactly one clean toggle per clock cycle.';
+    }
+  }
+  function render(msg){
+    setLed(leds.q,JK.Q,false);setLed(leds.qb,JK.Q^1,false);
+    stage.querySelector('.status').innerHTML=msg||'';
+  }
+  function pulse(){
+    const {J,K}=JK;
+    if(J&&K){ JK.Q^=1; render('<span class="flag good">TOGGLE → '+JK.Q+(jkMode==='master'?' (1 clean toggle)':'')+'</span>'); }
+    else if(J&&!K){ JK.Q=1; render('<span class="flag good">SET</span>'); }
+    else if(!J&&K){ JK.Q=0; render('<span class="flag good">RESET</span>'); }
+    else render('<span style="color:var(--mut);font-family:var(--mono);font-size:12px">HOLD</span>');
+  }
+  window.renderJK=render; window.jkVerdict=verdict;
+  stage.innerHTML='<div class="clkbar" id="jk-head" style="margin-bottom:14px"></div><div class="status" style="margin-bottom:16px"></div>';
+  stage.append(leds.wrap);
+  const jT=toggle('J',0,v=>{JK.J=v?1:0;jT.t.classList.toggle('hi',JK.J);});
+  const kT=toggle('K',0,v=>{JK.K=v?1:0;kT.t.classList.toggle('hi',JK.K);});
+  const clkBtn=el('button','btn clk','⏻ Pulse CLK');
+  clkBtn.onclick=()=>pulse();
+  ctrl.append(jT.row,kT.row,clkBtn);
+  $('#jk-tt').innerHTML=table(['J','K','Q(next)','Action'],[
+    ['0','0',{v:'Q',cls:'q'},'Hold'],
+    ['0','1','0','Reset'],
+    ['1','0','1','Set'],
+    ['1','1',{v:'Q̄',cls:'q'},'Toggle']
+  ]);
+  $('#jk-ex').innerHTML=table(['Q','Q(next)','J','K'],[
+    ['0','0','0','X'],['0','1','1','X'],['1','0','X','1'],['1','1','X','0']
+  ]);
+  updateJKHead();verdict();render('');
+})();
+function updateJKHead(){
+  $('#jk-head').innerHTML = jkMode==='simple'
+    ? 'MODE <span class="flag bad">SIMPLE · level-triggered</span>'
+    : 'MODE <span class="flag good">MASTER–SLAVE · edge-triggered</span>';
+}
+function setJKMode(m){
+  jkMode=m;
+  document.querySelectorAll('[data-jk]').forEach(b=>b.classList.toggle('on',b.dataset.jk===m));
+  updateJKHead();window.jkVerdict();window.renderJK('');
+}
+
+/* ------- RACE TRACE ------- */
+function clearRace(){
+  $('#race-simple').innerHTML='Press “Run pulse” with J=K=1.';
+  $('#race-master').innerHTML='Press “Run pulse” with J=K=1.';
+}
+function runRace(){
+  const startQ = JK.Q;
+  // SIMPLE: oscillates while clk high
+  let s=`<span class="step">J=K=1, start Q=${startQ}</span>\nCLK → HIGH  (held)\n`;
+  let q=startQ;
+  for(let i=1;i<=6;i++){
+    q^=1;
+    s+=`<span class="flip">t${i}·gate delay → Q toggles → ${q}</span>\n`;
+  }
+  s+=`CLK → LOW\n<span class="flip">Final Q = UNPREDICTABLE ⚠</span>\n`;
+  s+=`<span style="color:var(--mut)">depends on pulse width vs. gate delay</span>`;
+  $('#race-simple').innerHTML=s;
+
+  // MASTER-SLAVE: one toggle
+  let m=`<span class="step">J=K=1, start Q=${startQ}</span>\n`;
+  m+=`CLK ↑  master samples inputs\n`;
+  m+=`         slave is LOCKED (isolated)\n`;
+  m+=`CLK held HIGH → <span class="stable">no feedback re-trigger</span>\n`;
+  m+=`CLK ↓  slave copies master\n`;
+  const mq=startQ^1;
+  m+=`<span class="stable">Final Q = ${mq}  (exactly ONE toggle) ✓</span>`;
+  $('#race-master').innerHTML=m;
+
+  // reflect the master-slave result in the JK state if in master mode
+}
+
+/* ================= 5. D FLIP FLOP ================= */
+(function(){
+  let D=0,Q=0;
+  const stage=$('#d-stage'),ctrl=$('#d-ctrl');
+  const leds=ledPair();
+  function render(msg){setLed(leds.q,Q,false);setLed(leds.qb,Q^1,false);
+    stage.querySelector('.status').innerHTML=msg||'';}
+  function pulse(){Q=D;render('<span class="flag good">CLK ↑ → Q = D = '+D+'</span>');}
+  stage.innerHTML='<div class="clkbar" style="margin-bottom:14px">CLK edge-triggered · Q follows D</div><div class="status" style="margin-bottom:16px"></div>';
+  stage.append(leds.wrap);
+  const dT=toggle('D — Data',0,v=>{D=v?1:0;dT.t.classList.toggle('hi',D);});
+  const clkBtn=el('button','btn clk','⏻ Pulse CLK');clkBtn.onclick=pulse;
+  ctrl.append(dT.row,clkBtn);
+  $('#d-tt').innerHTML=table(['D','Q(next)'],[['0','0'],['1','1']]);
+  $('#d-ex').innerHTML=table(['Q','Q(next)','D'],[
+    ['0','0','0'],['0','1','1'],['1','0','0'],['1','1','1']
+  ]);
+  render('');
+})();
+
+/* ================= 6. T FLIP FLOP ================= */
+(function(){
+  let T=0,Q=0;
+  const stage=$('#t-stage'),ctrl=$('#t-ctrl');
+  const leds=ledPair();
+  function render(msg){setLed(leds.q,Q,false);setLed(leds.qb,Q^1,false);
+    stage.querySelector('.status').innerHTML=msg||'';}
+  function pulse(){if(T){Q^=1;render('<span class="flag good">TOGGLE → '+Q+'</span>');}
+    else render('<span style="color:var(--mut);font-family:var(--mono);font-size:12px">HOLD → '+Q+'</span>');}
+  stage.innerHTML='<div class="clkbar" style="margin-bottom:14px">JK with J=K=T · counter cell</div><div class="status" style="margin-bottom:16px"></div>';
+  stage.append(leds.wrap);
+  const tT=toggle('T — Toggle',0,v=>{T=v?1:0;tT.t.classList.toggle('hi',T);});
+  const clkBtn=el('button','btn clk','⏻ Pulse CLK');clkBtn.onclick=pulse;
+  ctrl.append(tT.row,clkBtn);
+  $('#t-tt').innerHTML=table(['T','Q(next)'],[['0',{v:'Q',cls:'q'}],['1',{v:'Q̄',cls:'q'}]]);
+  $('#t-ex').innerHTML=table(['Q','Q(next)','T'],[
+    ['0','0','0'],['0','1','1'],['1','0','1'],['1','1','0']
+  ]);
+  render('');
+})();
+</script>
+<a href="../../labs.html" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0b3d2e;color:#fff;padding:9px 14px;border-radius:7px;font:600 15px/1.2 sans-serif;text-decoration:none;border:2px solid #e0a526">Back to the course</a>
+</body>
+</html>

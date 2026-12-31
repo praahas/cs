@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm · The Algorithm Workshop</title>
+<meta name="description" content="Learn what an algorithm is — a precise sequence of steps — by programming a robot to reach its goal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-concept="algorithm">
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">⌬</span><span class="brand-name">The Algorithm Workshop</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="concepts.html" class="active">Concepts</a>
+      <a href="algorithms.html">Simulator</a>
+      <a href="puzzles.html">Puzzles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="concept-hero">
+    <p class="concept-kicker">Concept 4 of 4 · Computational Thinking</p>
+    <h1>Algorithm<br><em>exact steps, in the right order.</em></h1>
+    <p class="concept-lede">An algorithm is a precise list of steps that solves a problem &mdash; clear enough that a machine could follow it without guessing. It's where the other three skills come together: decompose, find the pattern, abstract the detail, then write the steps.</p>
+  </section>
+
+  <section class="concept-body">
+    <div class="concept-section">
+      <h2><span class="dot">i</span> The idea in one line</h2>
+      <p>An algorithm is a finite, ordered set of unambiguous instructions that takes you from a starting point to a goal. Same input, same steps, same result &mdash; every time.</p>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">ii</span> You already do this</h2>
+      <div class="everyday-grid">
+        <div class="everyday"><div class="ico">🍜</div><strong>Following a recipe</strong><p>Step 1 boil water, step 2 add noodles, step 3 wait 4 minutes. A recipe is an algorithm for food.</p></div>
+        <div class="everyday"><div class="ico">🧭</div><strong>Giving directions</strong><p>"Go straight, turn left at the temple, it's the third house." Ordered steps to a destination.</p></div>
+        <div class="everyday"><div class="ico">🦷</div><strong>A morning routine</strong><p>Wake, brush, dress, eat &mdash; in that order. Swap steps and your morning falls apart.</p></div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">▶</span> Hands-on activity</h2>
+      <p>Program the robot. Add movement steps to build an algorithm that walks it from the corner to the ★, avoiding the walls (▦). Then press Run and watch your steps execute &mdash; exactly as written.</p>
+
+      <div class="activity">
+        <span class="activity-tag">Activity · Program the Robot</span>
+        <h3>Write steps to reach the star</h3>
+        <div class="activity-stage">
+          <div class="algo-grid" id="al-grid"></div>
+          <p class="hint" style="text-align:center;">◉ robot · ★ goal · ▦ wall</p>
+          <div class="cmd-palette" style="justify-content:center;margin-top:12px;">
+            <button class="cmd-btn" id="al-up">▲ Up</button>
+            <button class="cmd-btn" id="al-down">▼ Down</button>
+            <button class="cmd-btn" id="al-left">◀ Left</button>
+            <button class="cmd-btn" id="al-right">▶ Right</button>
+          </div>
+          <p class="hint" style="margin:6px 0 2px;">Your algorithm:</p>
+          <ul class="cmd-program" id="al-program"></ul>
+        </div>
+        <div class="activity-actions">
+          <button class="btn btn-mono" id="al-run">▶ Run program</button>
+          <button class="btn btn-mono btn-mono-alt" id="al-clear">Clear</button>
+          <span class="feedback" id="al-fb"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <h2><span class="dot">→</span> Put it all together</h2>
+      <p>That's the full toolkit. When you can break a problem down, spot its patterns, strip it to essentials, and write exact steps, you're thinking like a computer scientist. Ready to stress-test these skills?</p>
+      <a href="puzzles.html" class="btn btn-primary big">Try the 10 algorithm puzzles →</a>
+      <div class="concept-nav-cards" style="margin-top:24px;">
+        <a class="cnav" href="concept-decomposition.html"><span class="cnav-n">CONCEPT 1</span><span class="cnav-t">Decomposition</span></a>
+        <a class="cnav" href="concept-pattern.html"><span class="cnav-n">CONCEPT 2</span><span class="cnav-t">Pattern Matching</span></a>
+        <a class="cnav" href="concept-abstraction.html"><span class="cnav-n">CONCEPT 3</span><span class="cnav-t">Abstraction</span></a>
+        <a class="cnav current" href="concept-algorithm.html"><span class="cnav-n">CONCEPT 4</span><span class="cnav-t">Algorithm</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p>The Algorithm Workshop &mdash; a free computational thinking resource for middle &amp; high school.</p>
+  <p class="foot-small">Concept 4 of 4. You've covered all four pillars &mdash; now <a href="puzzles.html" style="color:var(--gold)">put them to work →</a></p>
+</div></footer>
+
+<script src="concepts.js"></script>
+<a href="../../labs.html" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0b3d2e;color:#fff;padding:9px 14px;border-radius:7px;font:600 15px/1.2 sans-serif;text-decoration:none;border:2px solid #e0a526">Back to the course</a>
+</body>
+</html>

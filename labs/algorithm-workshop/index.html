@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Algorithm Workshop · Computational Thinking</title>
+<meta name="description" content="Learn algorithmic thinking through 10 hands-on puzzles. Built for students in grades 8, 9, and 10.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">⌬</span>
+      <span class="brand-name">The Algorithm Workshop</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="algorithms.html">Simulator</a>
+      <a href="puzzles.html">Puzzles</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Computational Thinking · Grades 8–10</p>
+    <h1 class="hero-title">An algorithm is just<br><em>a recipe a machine can follow.</em></h1>
+    <p class="hero-lede">You already think in algorithms every day &mdash; tying your shoes, making tea, finding a word in a dictionary. This workshop turns that everyday skill into a superpower you can use to solve problems with code. No coding experience needed. Just curiosity and a willingness to click around.</p>
+    <div class="hero-cta">
+      <a href="puzzles.html" class="btn btn-primary">Start the 10 puzzles →</a>
+      <a href="#what" class="btn btn-ghost">First, what is this?</a>
+    </div>
+
+    <div class="machine">
+      <div class="machine-label">live demo · watch an algorithm "think"</div>
+      <div class="machine-screen">
+        <div id="demo-bars" class="demo-bars"></div>
+      </div>
+      <div class="machine-controls">
+        <button id="demo-run" class="btn btn-mono">▶ Sort the bars</button>
+        <button id="demo-shuffle" class="btn btn-mono btn-mono-alt">⤮ Shuffle</button>
+        <span id="demo-status" class="demo-status">Click "Sort" to watch the steps.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="what" class="wrap pillars">
+    <h2 class="section-title"><span class="num">A</span> The four moves of computational thinking</h2>
+    <p class="section-sub">Every computer scientist leans on the same four mental moves. You'll use all of them in the puzzles.</p>
+    <div class="pillar-grid">
+      <a class="pillar" href="concept-decomposition.html" style="color:inherit;">
+        <div class="pillar-icon">▦</div>
+        <h3>Decomposition</h3>
+        <p>Break a scary big problem into small, boring, do-able pieces. Cleaning your whole room = make the bed + clear the desk + sort the clothes.</p>
+      </a>
+      <a class="pillar" href="concept-pattern.html" style="color:inherit;">
+        <div class="pillar-icon">≈</div>
+        <h3>Pattern finding</h3>
+        <p>Spot what repeats. If three problems are solved the same way, the fourth probably is too. Patterns save you from reinventing the wheel.</p>
+      </a>
+      <a class="pillar" href="concept-abstraction.html" style="color:inherit;">
+        <div class="pillar-icon">◌</div>
+        <h3>Abstraction</h3>
+        <p>Ignore the unimportant details and keep only what matters. A map leaves out every tree so you can actually find your way.</p>
+      </a>
+      <a class="pillar" href="concept-algorithm.html" style="color:inherit;">
+        <div class="pillar-icon">➟</div>
+        <h3>Algorithms</h3>
+        <p>Write the exact step-by-step instructions to get from problem to solution &mdash; clear enough that a machine (or a stubborn friend) could follow them.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap how">
+    <h2 class="section-title"><span class="num">B</span> How to use this workshop</h2>
+    <div class="how-grid">
+      <div class="how-step">
+        <span class="how-n">1</span>
+        <p>Open the <a href="puzzles.html">Puzzles page</a>. There are 10, getting trickier as you go.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-n">2</span>
+        <p>Try each one by hand first. Guessing is allowed &mdash; that's how you find the pattern.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-n">3</span>
+        <p>Read the "How a computer thinks about this" note that unlocks after each puzzle.</p>
+      </div>
+    </div>
+    <a href="puzzles.html" class="btn btn-primary big">Take me to the puzzles →</a>
+  </section>
+
+  <section class="wrap how">
+    <h2 class="section-title"><span class="num">C</span> Watch real algorithms run</h2>
+    <p class="section-sub">Beyond the puzzles, the Simulator lets you step through nine classic algorithms &mdash; sorting, searching, primes and more &mdash; each with an interactive flowchart, live C++ code, and a play/step controller you drive on your own data.</p>
+    <div class="pillar-grid">
+      <a class="pillar" href="algorithms.html" style="color:inherit;">
+        <div class="pillar-icon">📊</div>
+        <h3>Flowcharts that light up</h3>
+        <p>See the exact box and C++ line that's executing at every step.</p>
+      </a>
+      <a class="pillar" href="algorithms.html" style="color:inherit;">
+        <div class="pillar-icon">▶</div>
+        <h3>Play, step, rewind</h3>
+        <p>Selection &amp; bubble sort, binary search, GCD/LCM, the Sieve of Eratosthenes, and more.</p>
+      </a>
+      <a class="pillar" href="algorithms.html" style="color:inherit;">
+        <div class="pillar-icon">✎</div>
+        <h3>Your own inputs</h3>
+        <p>Type your own numbers and re-run instantly to test your understanding.</p>
+      </a>
+    </div>
+    <a href="algorithms.html" class="btn btn-primary big" style="margin-top:18px;">Open the simulator →</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>The Algorithm Workshop &mdash; a free computational thinking resource for middle &amp; high school.</p>
+    <p class="foot-small">Built to run anywhere, including GitHub Pages. No accounts, no tracking, works offline once loaded.</p>
+  </div>
+</footer>
+
+<script>
+// ---- Hero live demo: animated bar sort (bubble-ish, visual) ----
+(function(){
+  const wrap = document.getElementById('demo-bars');
+  const status = document.getElementById('demo-status');
+  const runBtn = document.getElementById('demo-run');
+  const shufBtn = document.getElementById('demo-shuffle');
+  let vals = [];
+  let busy = false;
+  const N = 14;
+
+  function rand(){ vals = Array.from({length:N}, ()=> 12 + Math.floor(Math.random()*88)); render(); }
+  function render(active=[], done=[]){
+    wrap.innerHTML = '';
+    const max = Math.max(...vals);
+    vals.forEach((v,i)=>{
+      const b = document.createElement('div');
+      b.className = 'bar';
+      if(active.includes(i)) b.classList.add('bar-active');
+      if(done.includes(i)) b.classList.add('bar-done');
+      b.style.height = (v/max*100) + '%';
+      wrap.appendChild(b);
+    });
+  }
+  const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+  async function sort(){
+    if(busy) return; busy = true; runBtn.disabled = true; shufBtn.disabled = true;
+    const done = [];
+    for(let i=0;i<vals.length;i++){
+      for(let j=0;j<vals.length-1-i;j++){
+        status.textContent = `Comparing bar ${j+1} and bar ${j+2}…`;
+        render([j,j+1], done);
+        await sleep(120);
+        if(vals[j] > vals[j+1]){ [vals[j],vals[j+1]]=[vals[j+1],vals[j]]; }
+      }
+      done.unshift(vals.length-1-i);
+    }
+    render([], vals.map((_,i)=>i));
+    status.textContent = 'Done! Smallest to largest, left to right.';
+    busy=false; runBtn.disabled=false; shufBtn.disabled=false;
+  }
+  runBtn.addEventListener('click', sort);
+  shufBtn.addEventListener('click', ()=>{ if(!busy){ rand(); status.textContent='Shuffled. Ready to sort.'; }});
+  rand();
+})();
+</script>
+<a href="../../labs.html" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0b3d2e;color:#fff;padding:9px 14px;border-radius:7px;font:600 15px/1.2 sans-serif;text-decoration:none;border:2px solid #e0a526">Back to the course</a>
+</body>
+</html>
